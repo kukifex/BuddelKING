@@ -1,0 +1,17 @@
+{
+    "name": "BuddelKING",
+    "short_name": "BuddelKING",
+    "description": "Grab-Abenteuer für Kinder: Kristalle sammeln, Steine fallen lassen, Figur gestalten.",
+    "lang": "de",
+    "start_url": "./",
+    "scope": "./",
+    "display": "fullscreen",
+    "orientation": "landscape",
+    "background_color": "#2a1838",
+    "theme_color": "#2a1838",
+    "icons": [
+        { "src": "img/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "img/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "img/app-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

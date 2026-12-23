@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>BuddelKING</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BuddelKING">
+    <meta name="theme-color" content="#2a1838">
+    <meta name="description" content="BuddelKING: Grab-Abenteuer für Kinder. Kristalle sammeln, Steine fallen lassen, Figur gestalten.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/app-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="img/app-167.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="img/app-152.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/app-192.png">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <!-- title -->
+    <section id="titel" class="schirm">
+        <canvas id="titel-bild" class="voll"></canvas>
+        <div class="titel-mitte">
+            <div id="logo" aria-label="BuddelKING">
+                <div class="logo-krone"></div>
+                <div class="logo-text"><span class="l1">Buddel</span><span class="l2">KING</span></div>
+            </div>
+            <button id="t-spielen" class="knopf gross gelb" type="button"><span class="ico">▶</span> Spielen</button>
+            <div class="titel-reihe">
+                <button id="t-figur" class="knopf rund lila" type="button" aria-label="Figur"><canvas class="mini-figur" width="120" height="120"></canvas><span class="unter">Figur</span><i class="punkt" hidden></i></button>
+                <button id="t-pokale" class="knopf rund blau" type="button" aria-label="Pokale"><span class="ico gross">🏆</span><span class="unter">Pokale</span><i class="punkt" hidden></i></button>
+                <button id="t-ton" class="knopf rund gruen" type="button" aria-label="Ton"><span class="ico gross">🔊</span><span class="unter">Ton</span></button>
+            </div>
+        </div>
+        <div class="muenzen-ecke"><span class="muenze-ico"></span><b class="muenzen-zahl">0</b></div>
+    </section>
+
+    <!-- world map -->
+    <section id="welten" class="schirm" hidden>
+        <div class="kopfzeile">
+            <button class="knopf rund klein zurueck" data-zu="titel" type="button" aria-label="Zurück">‹</button>
+            <h1>Welten</h1>
+            <div class="muenzen-ecke innen"><span class="muenze-ico"></span><b class="muenzen-zahl">0</b></div>
+        </div>
+        <div id="welten-band"></div>
+        <div id="welten-punkte"></div>
+    </section>
+
+    <!-- levels of one world -->
+    <section id="levels" class="schirm" hidden>
+        <canvas id="levels-bild" class="voll"></canvas>
+        <svg id="levels-pfad" class="voll" preserveAspectRatio="none"></svg>
+        <div id="levels-knoten"></div>
+        <div class="kopfzeile">
+            <button class="knopf rund klein zurueck" data-zu="welten" type="button" aria-label="Zurück">‹</button>
+            <h1 id="levels-name">Welt</h1>
+            <div class="sterne-ecke"><span>⭐</span><b id="levels-sterne">0</b></div>
+        </div>
+    </section>
+
+    <!-- game -->
+    <section id="spiel" class="schirm" hidden>
+        <canvas id="spielbild" class="voll"></canvas>
+        <div id="hud">
+            <button id="h-pause" class="knopf rund klein hud-knopf" type="button" aria-label="Pause"><span class="pause-ico"></span></button>
+            <div id="h-herzen"></div>
+            <div id="h-kristall" class="hud-pille"><canvas id="h-kristall-ico" width="80" height="80"></canvas><b id="h-kristall-zahl">0/0</b><span id="h-tor" class="tor-zu"></span></div>
+            <div id="h-kraefte"></div>
+            <div id="h-muenzen" class="hud-pille muenzpille"><span class="muenze-ico"></span><b id="h-muenzen-zahl">0</b></div>
+        </div>
+        <div id="kreuz">
+            <button data-r="1" class="k-o" type="button" aria-label="Hoch"></button>
+            <button data-r="4" class="k-l" type="button" aria-label="Links"></button>
+            <button data-r="2" class="k-r" type="button" aria-label="Rechts"></button>
+            <button data-r="3" class="k-u" type="button" aria-label="Runter"></button>
+            <span class="k-mitte"></span>
+        </div>
+        <div id="aktionen">
+            <button id="a-bombe" class="knopf rund aktion" type="button" aria-label="Bombe" hidden><canvas width="100" height="100"></canvas><b>1</b></button>
+            <button id="a-rueck" class="knopf rund aktion" type="button" aria-label="Zurückspulen"><span class="rueck-ico">⏪</span></button>
+        </div>
+        <div id="ansage" hidden></div>
+        <div id="finger-ring" hidden></div>
+    </section>
+
+    <!-- wardrobe -->
+    <section id="werkstatt" class="schirm" hidden>
+        <div class="kopfzeile">
+            <button class="knopf rund klein zurueck" data-zu="titel" type="button" aria-label="Zurück">‹</button>
+            <h1>Meine Figur</h1>
+            <div class="muenzen-ecke innen"><span class="muenze-ico"></span><b class="muenzen-zahl">0</b></div>
+        </div>
+        <div id="w-inhalt">
+            <div id="w-buehne">
+                <canvas id="w-vorschau"></canvas>
+                <div id="w-knoepfe">
+                    <button id="w-zufall" class="knopf mittel orange" type="button">🎲 Zufall</button>
+                    <button id="w-fertig" class="knopf mittel gruen" type="button" hidden>✓ Fertig</button>
+                    <button id="w-ei" class="knopf mittel pink" type="button">🥚 Überraschung <span class="preis"><span class="muenze-ico"></span>40</span></button>
+                </div>
+            </div>
+            <div id="w-rechts">
+                <div id="w-reiter"></div>
+                <div id="w-raster"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- trophies -->
+    <section id="pokale" class="schirm" hidden>
+        <div class="kopfzeile">
+            <button class="knopf rund klein zurueck" data-zu="titel" type="button" aria-label="Zurück">‹</button>
+            <h1>Pokale</h1>
+            <div class="sterne-ecke"><span>🏆</span><b id="pokale-zahl">0</b></div>
+        </div>
+        <div id="pokale-raster"></div>
+    </section>
+
+    <!-- overlays -->
+    <div id="schicht" hidden>
+        <div id="fenster" class="fenster"></div>
+    </div>
+    <div id="toast" hidden></div>
+
+    <script src="js/kern.js"></script>
+    <script src="js/spiel.js"></script>
+    <script src="js/themen.js"></script>
+    <script src="js/themen/garten.js"></script>
+    <script src="js/themen/strand.js"></script>
+    <script src="js/themen/eis.js"></script>
+    <script src="js/themen/dschungel.js"></script>
+    <script src="js/themen/wueste.js"></script>
+    <script src="js/themen/meer.js"></script>
+    <script src="js/themen/zucker.js"></script>
+    <script src="js/themen/vulkan.js"></script>
+    <script src="js/themen/weltall.js"></script>
+    <script src="js/themen/schloss.js"></script>
+    <script src="js/figur.js"></script>
+    <script src="js/figur/basis.js"></script>
+    <script src="js/figur/koerper.js"></script>
+    <script src="js/figur/kopf.js"></script>
+    <script src="js/figur/kleidung.js"></script>
+    <script src="js/figur/extras.js"></script>
+    <script src="js/welten/w01-garten.js"></script>
+    <script src="js/welten/w02-strand.js"></script>
+    <script src="js/welten/w03-eis.js"></script>
+    <script src="js/welten/w04-dschungel.js"></script>
+    <script src="js/welten/w05-wueste.js"></script>
+    <script src="js/welten/w06-meer.js"></script>
+    <script src="js/welten/w07-zucker.js"></script>
+    <script src="js/welten/w08-vulkan.js"></script>
+    <script src="js/welten/w09-weltall.js"></script>
+    <script src="js/welten/w10-schloss.js"></script>
+    <script src="js/effekte.js"></script>
+    <script src="js/grafik.js"></script>
+    <script src="js/ton.js"></script>
+    <script src="js/steuerung.js"></script>
+    <script src="js/fortschritt.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/menue.js"></script>
+    <script src="js/werkstatt.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
