@@ -1,7 +1,7 @@
 /* BuddelKING - sw.js: offline. All app files are stored at installation.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.1';
-var STAND = '429751122f';
+var VERSION = '1.0.2';
+var STAND = '57a275d208';
 var KERN = 'buddelking-' + VERSION + '-' + STAND;
 var LISTE = [
     /* LISTE-ANFANG */
