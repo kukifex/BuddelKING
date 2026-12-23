@@ -15,6 +15,7 @@
         lauf.thema = BK.themen[w.thema] || BK.themen.garten;
         BK.menue.letzteWelt = wi; BK.menue.letztesLevel = nr;
         lauf.spiel = BK.Spiel(lv);
+        if (window.NUTZUNG) { NUTZUNG.aktiv('level', w.id + '-' + (nr + 1), w.name + ' ' + (nr + 1) + ': ' + lv.name); }
         if (lauf.ausr) { lauf.spiel.gibKraft(lauf.ausr); }
         lauf.verlauf = []; lauf.autsch = 0; lauf.acc = 0; lauf.start = Date.now();
         BK.ui.zeige('spiel');
@@ -224,6 +225,7 @@
         var s = lauf.spiel;
         var erg = { kristalle: s.gesammelt, gesamt: s.gesamt, brauche: s.brauche, schatz: s.schatz, schatzDa: s.schatzDa, autsch: lauf.autsch };
         var res = BK.levelGeschafft(lauf.welt, lauf.nr, erg);
+        if (window.NUTZUNG) { NUTZUNG.ereignis('level', lauf.welt.id + '-' + (lauf.nr + 1), 'geschafft ' + res.sterne.filter(Boolean).length + '★'); }
         var f = BK.el('div');
         var titel = res.sterne.every(Boolean) ? 'Super-Spitze!' : (res.sterne.filter(Boolean).length === 2 ? 'Klasse!' : 'Geschafft!');
         f.appendChild(BK.el('h2', '', titel));
@@ -304,6 +306,14 @@
     // ------------------------------------------------------------------ start-up
     function start() {
         BK.laden();
+        // usage statistics on this device (js/nutzung.js); parents' view: hold the logo 3 s, or ?nutzung=1
+        if (window.NUTZUNG) {
+            NUTZUNG.start('BuddelKING', { farbe: '#7048e8' });
+            var SCHIRM_NAME = { titel: 'Titelbild', welten: 'Weltenkarte', levels: 'Levelauswahl', werkstatt: 'Kleiderschrank', pokale: 'Pokale' };
+            BK.an('schirm', function (id) { if (SCHIRM_NAME[id]) { NUTZUNG.aktiv('schirm', id, SCHIRM_NAME[id]); } });
+            NUTZUNG.knopf(BK.$('logo'));
+            NUTZUNG.ecke('oben-rechts');
+        }
         BK.grafik.init(BK.$('spielbild'));
         BK.steuer.init(BK.$('spielbild'), BK.$('kreuz'));
         window.addEventListener('resize', function () { BK.grafik.groesse(); if (BK.ui.aktuell() === 'levels') { BK.menue.levels(BK.menue.letzteWelt || 0); } });

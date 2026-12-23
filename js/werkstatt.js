@@ -95,7 +95,7 @@
             r.appendChild(BK.ui.knopf('✕', 'grau', function () { BK.ui.zu(); }, 'rund'));
             if (genug) {
                 r.appendChild(BK.ui.knopf('Kaufen!', 'gruen', function () {
-                    BK.stand.muenzen -= t.preis; BK.stand.zahl.gekauft++;
+                    BK.stand.muenzen -= t.preis; BK.stand.zahl.gekauft++; if (window.NUTZUNG) { NUTZUNG.ereignis('teil', t.slot + ':' + t.id, 'gekauft', BK.SLOT_NAME[t.slot] + ': ' + t.n); }
                     BK.gib(t.slot, t.id); delete BK.stand.neu[t.slot + ':' + t.id];
                     BK.anziehen(t);
                     BK.klang.sfx('kaufen');
@@ -179,6 +179,7 @@
             BK.klang.sfx('geschenk');
             BK.gib(teil.slot, teil.id);
             BK.stand.zahl.geschenke++;
+            if (window.NUTZUNG) { NUTZUNG.ereignis('teil', teil.slot + ':' + teil.id, 'geschenkt', BK.SLOT_NAME[teil.slot] + ': ' + teil.n); }
             BK.pokaleCheck().forEach(function (pk) { BK.ui.toast('Pokal: ' + pk.n + ' ' + pk.ico); });
             BK.speichern();
             f.innerHTML = '';
