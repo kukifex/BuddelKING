@@ -1,0 +1,10 @@
+{
+    "titel": "BuddelKING",
+    "text": "Kristalle ausgraben",
+    "bild": "img/app-512.png",
+    "farbe": "#7a3fd6",
+    "status": "alpha",
+    "ab": 6,
+    "reihenfolge": 2,
+    "version": "js/kern.js"
+}
