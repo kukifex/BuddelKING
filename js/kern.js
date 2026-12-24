@@ -1,7 +1,7 @@
 /* BuddelKING - kern.js: namespace, small helpers, colours, save game.
    Classic script, ES5 (var/function) so that old iPads run it. */
 var BK = {
-    VERSION: '2.0.1',
+    VERSION: '2.0.2',
     welten: [],          // filled by js/welten/*.js through BK.welt()
     themen: {},          // filled by js/themen/*.js through BK.thema()
     teile: {},           // character parts by slot, filled by js/figur/*.js through BK.teil()

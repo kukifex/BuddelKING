@@ -446,7 +446,10 @@
         else if (BK.url.schirm === 'levels') { BK.menue.levels(+(BK.url.welt || 0)); if (BK.url.levelstart) { BK.stand.zahl.kraefte = { schild: 1, magnet: 1, bombe: 1 }; BK.stand.muenzen = 50; BK.menue.levelStart(+(BK.url.welt || 0), +BK.url.levelstart - 1); } }
         else { BK.menue.titel(); }
         requestAnimationFrame(bild);
-        if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js'); }
+        // offline store and always the newest version (js/frisch.js, same file in all apps); the sign is on the title screen
+        if (window.FRISCH && !BK.url.selbsttest) {
+            FRISCH.start({ version: BK.VERSION, aktiv: location.protocol === 'https:' || !!BK.url.sw, ruhig: function () { return BK.ui.aktuell() === 'titel' && !BK.ui.offen(); } });
+        }
         if (BK.url.zug) { BK.testZuege(BK.url.zug); }
         if (BK.url.hilfe) { setTimeout(hilfe, 300); }
         if (BK.url.selbsttest) { var st = document.createElement('script'); st.src = 'js/selbsttest.js'; document.body.appendChild(st); }

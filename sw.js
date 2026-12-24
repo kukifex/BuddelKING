@@ -1,7 +1,7 @@
 /* BuddelKING - sw.js: offline. All app files are stored at installation.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '2.0.1';
-var STAND = '6284bce166';
+var VERSION = '2.0.2';
+var STAND = 'ab1671bfc4';
 var KERN = 'buddelking-' + VERSION + '-' + STAND;
 var LISTE = [
     /* LISTE-ANFANG */
@@ -25,6 +25,7 @@ var LISTE = [
     'js/figur/kopf.js',
     'js/finale.js',
     'js/fortschritt.js',
+    'js/frisch.js',
     'js/grafik.js',
     'js/hilfe.js',
     'js/karte.js',
@@ -65,18 +66,31 @@ var LISTE = [
 ];
 
 self.addEventListener('install', function (ev) {
-    ev.waitUntil(caches.open(KERN).then(function (c) { return c.addAll(LISTE); }).then(function () { return self.skipWaiting(); }));
+    ev.waitUntil(caches.open(KERN).then(function (c) { return c.addAll(LISTE.map(function (d) { return new Request(d, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (ev) {
+    var gabAlte = false;
     ev.waitUntil(caches.keys().then(function (namen) {
-        return Promise.all(namen.map(function (n) { if (n !== KERN && n.indexOf('buddelking-') === 0) { return caches.delete(n); } }));
-    }).then(function () { return self.clients.claim(); }));
+        return Promise.all(namen.map(function (n) { if (n !== KERN && n.indexOf('buddelking-') === 0) { gabAlte = true; return caches.delete(n); } }));
+    }).then(function () { return self.clients.claim(); }).then(function () { return gabAlte ? alteSeiten() : null; }));
 });
+// Pages of versions before frisch.js do not know how to renew themselves: whoever does not answer is loaded again, once.
+function alteSeiten() {
+    return self.clients.matchAll({ type: 'window' }).then(function (l) {
+        return Promise.all(l.map(function (s) {
+            return new Promise(function (ok) {
+                var k = new MessageChannel(), uhr = setTimeout(function () { try { if (s.navigate) { s.navigate(s.url).catch(function () { /* next start */ }); } } catch (e) { /* next start */ } ok(); }, 1500);
+                k.port1.onmessage = function () { clearTimeout(uhr); ok(); };
+                s.postMessage({ frisch: 'neu' }, [k.port2]);
+            });
+        }));
+    });
+}
 self.addEventListener('fetch', function (ev) {
     var anfrage = ev.request;
     if (anfrage.method !== 'GET') { return; }
     var url = new URL(anfrage.url);
-    if (url.origin !== self.location.origin) { return; }
+    if (url.origin !== self.location.origin || /\/sw\.js$/.test(url.pathname)) { return; }      // sw.js = the question for a new version
     ev.respondWith(caches.match(anfrage, { ignoreSearch: true }).then(function (treffer) {
         return treffer || fetch(anfrage).then(function (antwort) {
             if (antwort && antwort.status === 200 && antwort.type === 'basic') {
