@@ -19,34 +19,35 @@ BK.welt({
             ]
         },
         {
-            // 2: first boulders; the chest lies under a boulder
+            // 2: first boulders: under each lies a gem on a little rock shelf, so the way on leads sideways and the boulder plops
+            //    down behind the child; the chest lies beside its boulder
             name: 'Plumps!', brauche: 5,
             tipp: 'Steine fallen runter, wenn darunter Platz ist. Lauf seitlich weg!',
             karte: [
                 '################',
-                '#P.....O......*#',
-                '#......*...O...#',
-                '#..O.......*...#',
-                '#..*...O..O....#',
-                '#......*..T..O.#',
-                '#.O..........*.#',
-                '#.*.....E......#',
+                '#P...O.......*.#',
+                '#....*......O..#',
+                '#...##..O......#',
+                '#..*....*..O...#',
+                '#.O....##..*.O.#',
+                '#.*.......##.*.#',
+                '#.##..*.E...OT.#',
                 '################'
             ]
         },
         {
-            // 3: rows of boulders over gems - dig along from the side and the boulders plop down behind you
-            name: 'Steinregen', brauche: 6,
-            tipp: 'Unter den Steinen liegen Kristalle. Grab von der Seite!',
+            // 3: rows of boulders over gems - run along underneath and the boulders plop down behind you, onto the stone edge of the bed
+            name: 'Steinregen', brauche: 8,
+            tipp: 'Unter den Steinen liegen Kristalle. Lauf unten durch, dann plumpst es hinter dir!',
             karte: [
                 '################',
                 '#P.............#',
-                '#.OOO....OO..*.#',
-                '#.***....**....#',
-                '#..............#',
-                '#....O.....O...#',
-                '#....*.*..*T...#',
-                '#...........E..#',
+                '#..OOO...OOO...#',
+                '#..***.*.***.*.#',
+                '#..####.#####..#',
+                '#.....O......O.#',
+                '#..*..*..*.OT*.#',
+                '#...*......E...#',
                 '################'
             ]
         },
@@ -108,22 +109,22 @@ BK.welt({
             ]
         },
         {
-            // 7: zig-zag mole tunnels (already dug); at the end the mole's den with the exit and the chest
-            name: 'Maulwurfgänge', brauche: 12,
-            tipp: 'Der Maulwurf hat schon Gänge gegraben. Da kannst du ganz schnell laufen!',
+            // 7: zig-zag mole tunnels (already dug) with fresh molehills in the way; at the end the mole's den with the exit and the chest
+            name: 'Maulwurfgänge', brauche: 13,
+            tipp: 'Der Maulwurf hat Gänge gegraben. Grab dich durch seine Erdhügel von Gang zu Gang!',
             karte: [
                 '########################',
-                '#P   *    *    *    *  #',
-                '#...O........O........ #',
-                '#..................... #',
-                '#..................... #',
-                '#   *    *    *    *   #',
-                '# ...........O.........#',
-                '# ...........*.........#',
-                '# .....................#',
-                '#    *    *    * .*..*.#',
-                '#...............*.E..T.#',
-                '#.................***..#',
+                '#P  *..  *  ..  *  ..  #',
+                '#..O...............O.. #',
+                '#....*.....O*......... #',
+                '#..........*.......*.. #',
+                '#  ..*  ..  *..  *  .. #',
+                '# ......O..............#',
+                '# ...*........*.....O..#',
+                '# ........*O........*..#',
+                '#  ..  *  ..  *..   ...#',
+                '#....O............*.*..#',
+                '#..*......*.O....*.E.*T#',
                 '########################'
             ]
         },
@@ -145,22 +146,24 @@ BK.welt({
             ]
         },
         {
-            // 9: a cave with floating earth islands; the chest under a boulder on the last island next to the exit
-            name: 'Kartoffelinseln', brauche: 10,
-            tipp: 'Eine Höhle mit Erd-Inseln! In den Inseln stecken die Kristalle.',
+            // 9: a potato field: ridges at the top, under each ridge a potato nest of gems; stones lie between the nests
+            name: 'Kartoffelacker', brauche: 16,
+            tipp: 'Unter jeder Pflanze steckt ein Nest voll Kristalle. Grab sie aus wie Kartoffeln!',
             karte: [
-                '######################',
-                '#P                   #',
-                '# .O..  ..O.  .O..   #',
-                '# .*..  ..*.  .*..   #',
-                '# ...*  *...  ...*   #',
-                '#                    #',
-                '#                    #',
-                '# ..O.*  .O..  ..O.  #',
-                '# .*T*.  .*..  ..*.  #',
-                '# *...*  ...*  *...  #',
-                '#      E             #',
-                '######################'
+                '########################',
+                '#P    ..     ..     .. #',
+                '#.   ....   ....   ....#',
+                '#.. ...... ...... .....#',
+                '#......*......*......*.#',
+                '#..O..*.*.O..*.*..O.*..#',
+                '#......*......*......*.#',
+                '#......................#',
+                '#...*......*......*....#',
+                '#.O*.*...O*.*...O*.*...#',
+                '#...*......*......*....#',
+                '#......O.E......O......#',
+                '#.........T............#',
+                '########################'
             ]
         },
         {

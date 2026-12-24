@@ -30,7 +30,7 @@
         var pool = [];
         BK.SLOTS.forEach(function (slot) {
             (BK.teile[slot] || []).forEach(function (t) {
-                if ((t.geschenk || t.quelle === 'geschenk') && !BK.besitzt(slot, t.id)) { pool.push(t); }
+                if ((t.geschenk || t.quelle === 'geschenk') && !BK.besitzt(slot, t.id) && BK.stand.geschenke.indexOf(slot + ':' + t.id) < 0) { pool.push(t); }
             });
         });
         return pool;
@@ -59,7 +59,7 @@
         var res = { sterne: sterne, neu: neu, muenzen: muenzen, erst: erst, geschenk: null, weltTeile: [], pokale: [] };
         if (erst) {
             var g = BK.zufallsGeschenk();
-            if (g) { res.geschenk = g; }
+            if (g) { res.geschenk = g; BK.stand.geschenke.push(g.slot + ':' + g.id); }      // kept until opened, also when the child just taps on
         }
         // world finished for the first time -> its reward parts
         if (erst && BK.weltFertigZahl(welt) === welt.level.length) {
@@ -67,6 +67,7 @@
                 (BK.teile[slot] || []).forEach(function (t) { if (t.quelle === 'welt:' + welt.id && BK.gib(slot, t.id)) { res.weltTeile.push(t); } });
             });
         }
+        res.finale = erst && welt.id === 'schloss' && nr === welt.level.length - 1;
         res.pokale = BK.pokaleCheck();
         BK.speichern();
         return res;
@@ -95,6 +96,8 @@
         { id: 'sterne10', n: 'Sternensammler', wie: 'Hol in 10 Leveln alle 3 Sterne', ico: '⭐', wert: z('sterne3'), ziel: 10 },
         { id: 'sterne40', n: 'Sternenheld', wie: 'Hol in 40 Leveln alle 3 Sterne', ico: '🌟', wert: z('sterne3'), ziel: 40 },
         { id: 'kraefte', n: 'Alle Kräfte', wie: 'Benutze alle 8 Zauberkräfte', ico: '✨', wert: function () { return Object.keys(BK.stand.zahl.kraefte).length; }, ziel: 8 },
+        { id: 'retter', n: 'Buddelchen-Retter', wie: 'Rette 10 Buddelchen', ico: '🫧', wert: z('freunde'), ziel: 10 },
+        { id: 'baumeister', n: 'Baumeister', wie: 'Spiel 3 selbst gebaute Level', ico: '🔨', wert: z('gebaut'), ziel: 3 },
         { id: 'geschenke10', n: 'Geschenke-Fan', wie: 'Öffne 10 Geschenke', ico: '🎁', wert: z('geschenke'), ziel: 10 },
         { id: 'kaufen5', n: 'Einkaufsbummel', wie: 'Kaufe 5 Sachen für deine Figur', ico: '🛍️', wert: z('gekauft'), ziel: 5 },
         { id: 'autsch', n: 'Steh wieder auf', wie: 'Spule 10-mal zurück nach einem Autsch', ico: '🩹', wert: z('autsch'), ziel: 10 }

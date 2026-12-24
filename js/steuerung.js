@@ -7,6 +7,7 @@
 
     BK.steuer = {
         aktiv: false,
+        mitFinger: 0, mitKreuz: 0,
         init: function (spielfeld, kreuzEl) {
             feld = spielfeld;
             window.addEventListener('keydown', function (e) {
@@ -33,6 +34,7 @@
                 BK.klang.entsperren();
                 finger = pos(e); finger.id = e.touches ? e.touches[0].identifier : 'maus';
                 var r = BK.steuer.zumFinger(); if (r) { puffer = r; }
+                BK.steuer.mitFinger++;
                 BK.melde('eingabe');
             }
             function zieh(e) {
@@ -58,7 +60,7 @@
                 for (var i = 0; i < knoepfe.length; i++) {
                     (function (k) {
                         var r = +k.getAttribute('data-r');
-                        function an(e) { e.preventDefault(); e.stopPropagation(); BK.klang.entsperren(); kreuz = r; puffer = r; k.classList.add('an'); BK.melde('eingabe'); }
+                        function an(e) { e.preventDefault(); e.stopPropagation(); BK.klang.entsperren(); kreuz = r; puffer = r; BK.steuer.mitKreuz++; k.classList.add('an'); BK.melde('eingabe'); }
                         function aus(e) { e.preventDefault(); if (kreuz === r) { kreuz = 0; } k.classList.remove('an'); }
                         k.addEventListener('touchstart', an, { passive: false }); k.addEventListener('touchend', aus); k.addEventListener('touchcancel', aus);
                         k.addEventListener('mousedown', an); k.addEventListener('mouseup', aus); k.addEventListener('mouseleave', aus);
@@ -74,14 +76,42 @@
                 }, { passive: false });
             }
         },
-        // direction from the figure to the finger (dominant axis)
+        // direction from the figure to the finger: through open tunnels along the shortest way; into earth straight on,
+        // and if that side is blocked, along the other axis (so the figure does not get stuck at corners)
         zumFinger: function () {
-            if (!finger || !BK.spielerSchirm) { return 0; }
-            var p = BK.spielerSchirm(), s = BK.grafik.zelle();
-            var dx = (finger.x - p.x) / s, dy = (finger.y - p.y) / s;
+            if (!finger || !BK.lauf || !BK.lauf.spiel) { return 0; }
+            var s = BK.lauf.spiel, T = BK.T, px = s.p.x, py = s.p.y, z = BK.grafik.vomSchirm(finger.x, finger.y);
+            var dx = z.x - px - 0.5, dy = z.y - py - 0.5, zx = Math.floor(z.x), zy = Math.floor(z.y);
             if (Math.abs(dx) < 0.55 && Math.abs(dy) < 0.55) { return 0; }
-            if (Math.abs(dx) > Math.abs(dy)) { return dx > 0 ? 2 : 4; }
-            return dy > 0 ? 3 : 1;
+            function offenFeld(c) { return c === T.LEER || c === T.KRISTALL || c === T.SCHATZ || c === T.FREUND || (c >= T.HERZ && c <= T.LATERNE) || (c >= T.SCHL_R && c <= T.SCHL_G); }
+            if (offenFeld(s.zelle(zx, zy)) || (s.zelle(zx, zy) === T.AUSGANG && s.offen)) {
+                var n = s.g.length, von = new Int16Array(n), start = s.idx(px, py), ziel = s.idx(zx, zy), q = [start], k;
+                for (k = 0; k < n; k++) { von[k] = -1; }
+                von[start] = 0;
+                for (k = 0; k < q.length && von[ziel] < 0 && k < 900; k++) {
+                    var ix = q[k] % s.w, iy = Math.floor(q[k] / s.w);
+                    for (var r = 1; r <= 4; r++) {
+                        var nx = ix + BK.DX[r], ny = iy + BK.DY[r], j = s.idx(nx, ny);
+                        if (von[j] >= 0 || !(offenFeld(s.zelle(nx, ny)) || j === ziel)) { continue; }
+                        von[j] = q[k] === start ? r : von[q[k]]; q.push(j);
+                    }
+                }
+                if (von[ziel] > 0) { return von[ziel]; }
+            }
+            var a = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 4) : (dy > 0 ? 3 : 1), b = Math.abs(dx) > Math.abs(dy) ? (dy > 0 ? 3 : 1) : (dx > 0 ? 2 : 4);
+            function geht(r) {
+                var c = s.zelle(px + BK.DX[r], py + BK.DY[r]), hinter = s.zelle(px + 2 * BK.DX[r], py + 2 * BK.DY[r]);
+                if (c === T.ERDE || offenFeld(c) || c === T.TELE) { return true; }
+                if (c === T.STEIN || c === T.TNT) { return (r === 2 || r === 4) && hinter === T.LEER; }
+                if (c === T.BALLON) { return hinter === T.LEER; }
+                if (c === T.MAUER) { return s.p.bohrer > 0; }
+                if (c === T.AUSGANG) { return s.offen; }
+                if (c >= T.TUER_R && c <= T.TUER_G) { return s.p.schluessel[['r', 'u', 'y'][c - T.TUER_R]]; }
+                return false;
+            }
+            if (geht(a)) { return a; }
+            if (Math.min(Math.abs(dx), Math.abs(dy)) >= 0.55 && geht(b)) { return b; }
+            return a;
         },
         finger: function () { return finger; },
         // direction for this tick: held key / cross / finger, or one buffered short press

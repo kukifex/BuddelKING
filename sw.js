@@ -1,7 +1,7 @@
 /* BuddelKING - sw.js: offline. All app files are stored at installation.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.2';
-var STAND = '57a275d208';
+var VERSION = '2.0.0';
+var STAND = '9638740551';
 var KERN = 'buddelking-' + VERSION + '-' + STAND;
 var LISTE = [
     /* LISTE-ANFANG */
@@ -15,6 +15,7 @@ var LISTE = [
     'img/app-512.png',
     'img/app-maske-512.png',
     'js/app.js',
+    'js/baukasten.js',
     'js/effekte.js',
     'js/figur.js',
     'js/figur/basis.js',
@@ -22,9 +23,13 @@ var LISTE = [
     'js/figur/kleidung.js',
     'js/figur/koerper.js',
     'js/figur/kopf.js',
+    'js/finale.js',
     'js/fortschritt.js',
     'js/grafik.js',
+    'js/hilfe.js',
+    'js/karte.js',
     'js/kern.js',
+    'js/loeser.js',
     'js/menue.js',
     'js/nutzung.js',
     'js/spiel.js',
@@ -53,6 +58,8 @@ var LISTE = [
     'js/welten/w09-weltall.js',
     'js/welten/w10-schloss.js',
     'js/werkstatt.js',
+    'js/zufall.js',
+    'kukifex.json',
     'manifest.webmanifest'
     /* LISTE-ENDE */
 ];

@@ -29,6 +29,9 @@
             <button id="t-spielen" class="knopf gross gelb" type="button"><span class="ico">▶</span> Spielen</button>
             <div class="titel-reihe">
                 <button id="t-figur" class="knopf rund lila" type="button" aria-label="Figur"><canvas class="mini-figur" width="120" height="120"></canvas><span class="unter">Figur</span><i class="punkt" hidden></i></button>
+                <button id="t-tag" class="knopf rund gelb" type="button" aria-label="Tages-Level" hidden><span class="ico gross">☀️</span><span class="unter">Heute</span><i class="punkt" hidden></i></button>
+                <button id="t-wuerfel" class="knopf rund pink" type="button" aria-label="Würfel-Level" hidden><span class="ico gross">🎲</span><span class="unter">Würfeln</span></button>
+                <button id="t-bau" class="knopf rund orange" type="button" aria-label="Baukasten" hidden><span class="ico gross">🔨</span><span class="unter">Bauen</span></button>
                 <button id="t-pokale" class="knopf rund blau" type="button" aria-label="Pokale"><span class="ico gross">🏆</span><span class="unter">Pokale</span><i class="punkt" hidden></i></button>
                 <button id="t-ton" class="knopf rund gruen" type="button" aria-label="Ton"><span class="ico gross">🔊</span><span class="unter">Ton</span></button>
             </div>
@@ -74,10 +77,12 @@
             <button data-r="4" class="k-l" type="button" aria-label="Links"></button>
             <button data-r="2" class="k-r" type="button" aria-label="Rechts"></button>
             <button data-r="3" class="k-u" type="button" aria-label="Runter"></button>
-            <span class="k-mitte"></span>
+            <button class="k-mitte" type="button" aria-label="Steuerkreuz ausblenden"></button>
         </div>
+        <button id="kreuz-an" type="button" aria-label="Steuerkreuz zeigen" hidden>✚</button>
         <div id="aktionen">
             <button id="a-bombe" class="knopf rund aktion" type="button" aria-label="Bombe" hidden><canvas width="100" height="100"></canvas><b>1</b></button>
+            <button id="a-hilfe" class="knopf rund aktion" type="button" aria-label="Hilfe"><canvas width="150" height="150"></canvas></button>
             <button id="a-rueck" class="knopf rund aktion" type="button" aria-label="Zurückspulen"><span class="rueck-ico">⏪</span></button>
         </div>
         <div id="ansage" hidden></div>
@@ -107,6 +112,28 @@
         </div>
     </section>
 
+    <!-- workshop: own levels -->
+    <section id="regal" class="schirm" hidden>
+        <div class="kopfzeile">
+            <button class="knopf rund klein zurueck" data-zu="titel" type="button" aria-label="Zurück">‹</button>
+            <h1>Meine Level</h1>
+        </div>
+        <div id="regal-raster"></div>
+    </section>
+    <section id="bau" class="schirm" hidden>
+        <div class="kopfzeile">
+            <button id="bau-fertig" class="knopf rund klein zurueck" type="button" aria-label="Zurück">‹</button>
+            <div id="bau-melder"></div>
+            <button id="bau-zurueck" class="knopf rund klein grau" type="button" aria-label="Rückgängig">↶</button>
+            <button id="bau-leer" class="knopf rund klein grau" type="button" aria-label="Leeren">🧹</button>
+            <button id="bau-wuerfel" class="knopf rund klein pink" type="button" aria-label="Würfeln">🎲</button>
+            <button id="bau-spielen" class="knopf mittel gruen" type="button">▶ Spielen</button>
+        </div>
+        <div id="bau-feld"><canvas id="bau-bild"></canvas></div>
+        <div id="bau-themen"></div>
+        <div id="bau-dinge"></div>
+    </section>
+
     <!-- trophies -->
     <section id="pokale" class="schirm" hidden>
         <div class="kopfzeile">
@@ -116,6 +143,8 @@
         </div>
         <div id="pokale-raster"></div>
     </section>
+
+    <button id="geschenke" class="knopf rund pink" type="button" aria-label="Geschenke öffnen" hidden><span class="ico gross">🎁</span><b>1</b></button>
 
     <!-- overlays -->
     <div id="schicht" hidden>
@@ -155,6 +184,12 @@
     <script src="js/effekte.js"></script>
     <script src="js/grafik.js"></script>
     <script src="js/ton.js"></script>
+    <script src="js/loeser.js"></script>
+    <script src="js/hilfe.js"></script>
+    <script src="js/karte.js"></script>
+    <script src="js/zufall.js"></script>
+    <script src="js/baukasten.js"></script>
+    <script src="js/finale.js"></script>
     <script src="js/steuerung.js"></script>
     <script src="js/fortschritt.js"></script>
     <script src="js/ui.js"></script>

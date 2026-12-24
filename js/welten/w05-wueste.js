@@ -42,7 +42,7 @@ BK.welt({
         },
         {
             name: 'Licht an!', brauche: 10, dunkel: true,
-            tipp: 'Hier ist es dunkel! Nimm zuerst die Laterne, dann siehst du viel mehr.',
+            tipp: 'Hier ist es dunkel! Nimm zuerst die Laterne. Ein Buddelchen hat sich verlaufen, findest du es?',
             karte: [
                 '##########################',
                 '#PL....#.......#.....*...#',
@@ -54,7 +54,7 @@ BK.welt({
                 '#.......*.#......#.......#',
                 '#..*..O...#..*...R...*...#',
                 '#.....r...#..O...#..O..E.#',
-                '#...*.....#...*..#...*..T#',
+                '#...*.....#F..*..#...*..T#',
                 '##########################'
             ]
         },
@@ -155,20 +155,20 @@ BK.welt({
         },
         {
             name: 'Mitternachts-Treppe', brauche: 24, dunkel: true,
-            tipp: 'Es geht immer weiter nach unten. Nimm die Laterne mit, dann findest du den Weg!',
+            tipp: 'Es geht immer weiter nach unten. Drei Buddelchen haben sich im Dunkeln verlaufen. Leuchte in alle Ecken!',
             karte: [
                 '##############################',
                 '#PL..*.........*....*....*...#',
                 '###.#########.####.########.##',
-                '#..*....*.....*........*.....#',
+                '#F.*....*.....*........*.....#',
                 '###########################.##',
-                '#..*....*....*....*.....*....#',
+                '#F.*....*....*....*.....*....#',
                 '######.#########.####.####.###',
                 '##*r...............*.....*...#',
                 '##R###########################',
                 '#.*.....*.....*.....*........#',
                 '#####.####.#########.#####.#T#',
-                '#.........*....*......*......#',
+                '#F........*....*......*......#',
                 '##########################.###',
                 '#....*.....*.....*.....*.....#',
                 '####H#########################',

@@ -57,6 +57,7 @@
             ton('triangle', hz(basis), 0, 0.18, 0.3); ton('sine', hz(basis + 7), 0.05, 0.22, 0.22); ton('sine', hz(basis + 12), 0.1, 0.3, 0.15);
         },
         schatz: function () { [72, 76, 79, 84, 88].forEach(function (n, i) { ton('triangle', hz(n), i * 0.07, 0.4, 0.25); ton('sine', hz(n + 12), i * 0.07 + 0.02, 0.4, 0.1); }); },
+        freund: function () { [79, 83, 86, 91].forEach(function (n, i) { ton('sine', [hz(n), hz(n + 3)], i * 0.09, 0.14, 0.22); }); },
         kraft: function () { for (var i = 0; i < 6; i++) { ton('square', hz(67 + i * 3), i * 0.04, 0.12, 0.08, null, 2500); } ton('sine', [400, 1600], 0, 0.35, 0.15); },
         land: function () { ton('sine', [140, 45], 0, 0.22, 0.45); krach(0, 0.15, 0.2, 400); },
         kristallLand: function () { ton('sine', hz(96), 0, 0.08, 0.08); },
@@ -84,6 +85,7 @@
         kaufen: function () { [79, 84, 91].forEach(function (n, i) { ton('square', hz(n), i * 0.07, 0.12, 0.08, null, 4000); }); },
         bombeLegen: function () { ton('sine', [400, 300], 0, 0.1, 0.2); krach(0, 0.6, 0.06, 6000, 'highpass'); },
         gegnerWeg: function () { ton('square', [800, 200], 0, 0.25, 0.08, null, 2000); },
+        hilfe: function () { for (var i = 0; i < 5; i++) { ton('sine', [hz(88 + (i % 2) * 4), hz(90 + (i % 2) * 4)], i * 0.07, 0.09, 0.14); } },
         wusch: function () { krach(0, 0.25, 0.15, [400, 3000], 'bandpass', null, 1.5); }
     };
 
@@ -91,7 +93,7 @@
         init: init,
         entsperren: function () {     // call from a touch / click
             if (!init()) { return; }
-            if (ac.state === 'suspended') { ac.resume(); }
+            if (ac.state !== 'running') { ac.resume(); }
             // iOS: play one silent buffer inside the gesture
             var s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0);
         },
@@ -109,53 +111,67 @@
             musik.naechste = ac.currentTime + 0.1;
             musik.timer = setInterval(planen, 50);
         },
+        // back from the background: wake the sound and go on with the music that was playing
+        wieder: function () { if (!ac) { return; } if (ac.state !== 'running') { ac.resume(); } var m = musik.thema; if (m && !musik.an) { BK.klang.musikStart({ musik: m }); } },
         musikStopp: function () { musik.an = false; if (musik.timer) { clearInterval(musik.timer); musik.timer = null; } },
         musikLeise: function (leise) { if (musikBus) { musikBus.gain.setTargetAtTime(leise ? 0.06 : 0.22, ac.currentTime, 0.3); } }
     };
 
-    // ---- music: a 4-bar loop (16 steps per bar) generated from the theme's seed
-    var FOLGEN = [[0, 5, 3, 4], [0, 3, 4, 0], [0, 4, 5, 3], [5, 3, 0, 4], [0, 0, 3, 4]];
+    // ---- music. 16 bars: A A' B A''. The theme's seed picks a chord row and a two-bar motif; the melody keeps the motif's rhythm,
+    // lands on chord tones on the strong beats and moves in small steps between them - so it can be hummed.
+    // mu = { tempo, grund (root, MIDI), skala, saat, klang: 'froh' | 'weich' }
+    var FOLGEN = [[[0, 5, 3, 4], [3, 4, 0, 5]], [[0, 3, 0, 4], [5, 3, 0, 4]], [[0, 4, 5, 3], [3, 0, 3, 4]], [[0, 2, 3, 4], [5, 4, 3, 4]], [[0, 0, 3, 4], [3, 3, 0, 4]]];
+    var RHYTHMEN = [[0, 4, 6, 8, 12, 14], [0, 3, 6, 8, 11, 14], [0, 2, 4, 8, 10, 12], [0, 6, 8, 12], [0, 4, 7, 8, 12], [0, 2, 6, 8, 10, 14]];
     function baueMuster(mu) {
-        var z = BK.saat(mu.saat * 977 + 1), sk = mu.skala, folge = FOLGEN[Math.floor(z() * FOLGEN.length)];
-        var melodie = [], bass = [], akkord = [];
-        var dur = [0, 2, 4, 5, 7, 9, 11];
-        for (var takt = 0; takt < 4; takt++) {
-            var stufe = folge[takt], wurzel = dur[stufe % 7];
-            akkord.push([wurzel, wurzel + (stufe === 5 || stufe === 2 ? 3 : 4), wurzel + 7]);
+        var z = BK.saat(mu.saat * 977 + 5), f = FOLGEN[Math.floor(z() * FOLGEN.length)];
+        var moll = mu.skala.indexOf(3) >= 0 && mu.skala.indexOf(4) < 0, leiter = moll ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+        function note(st) { var o = Math.floor(st / 7), q = ((st % 7) + 7) % 7; return leiter[q] + 12 * o; }
+        var r1 = RHYTHMEN[Math.floor(z() * RHYTHMEN.length)], r2 = RHYTHMEN[Math.floor(z() * RHYTHMEN.length)], rb = RHYTHMEN[Math.floor(z() * RHYTHMEN.length)];
+        var schritte = []; for (var i = 0; i < 12; i++) { schritte.push([-1, 1, 1, 2, -2, 0, 1, -1][Math.floor(z() * 8)]); }
+        var melodie = [], bass = [], akkord = [], arp = [], letzte = 4, n = 0;
+        for (var takt = 0; takt < 16; takt++) {
+            var teil = Math.floor(takt / 4), inB = teil === 2, stufe = f[inB ? 1 : 0][takt % 4], schluss = takt % 4 === 3;
+            var ton3 = [stufe, stufe + 2, stufe + 4]; akkord.push(ton3.map(note));
+            var rh = inB ? rb : (takt % 2 ? r2 : r1); if (takt === 15) { rh = [0, 4, 8]; }
+            if (takt % 4 === 0) { n = 0; }
             for (var st = 0; st < 16; st++) {
-                bass.push(st % 4 === 0 ? wurzel - 12 : (st % 8 === 6 && z() < 0.5 ? wurzel - 5 : null));
-                var spiel = st % 2 === 0 ? (st % 4 === 0 ? 0.85 : 0.55) : 0.15;
-                if (z() < spiel) {
-                    var stufeM = Math.floor(z() * sk.length), okt = z() < 0.25 ? 12 : 0;
-                    melodie.push(sk[stufeM] + okt + (st === 0 ? 0 : 0));
-                } else { melodie.push(null); }
+                var i0 = takt * 16 + st; melodie[i0] = null; bass[i0] = null; arp[i0] = null;
+                if (st === 0 || st === 8) { bass[i0] = note(st === 8 && !schluss ? stufe + 4 : stufe) - 12; } else if (st === 14 && schluss) { bass[i0] = note(stufe + 1) - 12; }
+                if (st % 2 === 0) { arp[i0] = note(ton3[(st / 2) % 3] + (st % 8 === 6 ? 7 : 0)); }
+                if (rh.indexOf(st) < 0) { continue; }
+                var ziel = letzte + schritte[n % schritte.length] + (inB ? 1 : 0); n++;
+                if (st % 8 === 0) {          // strong beat: nearest chord tone
+                    var best = null; for (var k = -7; k <= 14; k += 7) { for (var q = 0; q < 3; q++) { var c = ton3[q] + k; if (best === null || Math.abs(c - ziel) < Math.abs(best - ziel)) { best = c; } } } ziel = best;
+                }
+                if (takt === 15 && st === 8) { ziel = 7; }
+                ziel = BK.klemme(ziel, 1, 11); letzte = ziel; melodie[i0] = note(ziel);
             }
         }
-        // second half answers the first: repeat bars 1-2 with a new ending
-        for (var i = 32; i < 56; i++) { melodie[i] = melodie[i - 32]; }
-        return { melodie: melodie, bass: bass, akkord: akkord };
+        return { melodie: melodie, bass: bass, akkord: akkord, arp: arp, laenge: 256 };
     }
     function planen() {
         if (!musik.an || !ac) { return; }
         var mu = musik.thema, st = 60 / mu.tempo / 4;
-        if (!BK.stand.musik) { musik.naechste = ac.currentTime + 0.1; return; }
+        if (!BK.stand.musik || ac.state !== 'running') { musik.naechste = ac.currentTime + 0.1; return; }
+        if (musik.naechste < ac.currentTime - 0.5) { musik.naechste = ac.currentTime + 0.05; }          // after a pause: no burst of late notes
         while (musik.naechste < ac.currentTime + 0.25) {
-            var i = musik.schritt % 64, t0 = musik.naechste - ac.currentTime;
-            var m = musik.muster, g = mu.grund;
+            var i = musik.schritt % musik.muster.laenge, runde = Math.floor(musik.schritt / musik.muster.laenge) % 2, t0 = Math.max(0, musik.naechste - ac.currentTime), m = musik.muster, g = mu.grund, weich = mu.klang === 'weich', teil = Math.floor(i / 64);
             if (m.melodie[i] !== null) {
-                ton(mu.klang === 'weich' ? 'sine' : 'triangle', hz(g + 12 + m.melodie[i]), t0, st * 1.8, 0.16, musikBus);
-                if (mu.klang !== 'weich') { ton('square', hz(g + 12 + m.melodie[i]), t0, st * 1.2, 0.025, musikBus, 1800); }
+                var hoch = g + 12 + m.melodie[i];
+                ton(weich ? 'sine' : 'triangle', hz(hoch), t0, st * (weich ? 3.4 : 2.1), weich ? 0.15 : 0.17, musikBus);
+                if (!weich) { ton('square', hz(hoch), t0, st * 1.1, 0.02, musikBus, 1600); }
+                if (runde || teil === 2) { ton('sine', hz(hoch + 12), t0, st * 1.6, 0.03, musikBus); }
             }
-            if (m.bass[i] !== null) { ton('triangle', hz(g + m.bass[i] - 12), t0, st * 3, 0.3, musikBus); }
-            if (i % 16 === 0) {
-                var a = m.akkord[Math.floor(i / 16)];
-                for (var k = 0; k < 3; k++) { ton('sine', hz(g + a[k]), t0, st * 15, 0.045, musikBus); }
-            }
-            if (i % 4 === 0) { ton('sine', [150, 50], t0, 0.12, i % 8 === 0 ? 0.35 : 0.2, musikBus); }
-            if (i % 4 === 2) { krach(t0, 0.05, 0.06, 8000, 'highpass', musikBus); }
-            if (i % 8 === 4 && mu.klang === 'froh') { krach(t0, 0.12, 0.08, 1800, 'bandpass', musikBus, 0.8); }
-            musik.naechste += st;
-            musik.schritt++;
+            if (m.arp[i] !== null && (teil !== 0 || runde)) { ton('sine', hz(g + 12 + m.arp[i]), t0, st * 1.5, weich ? 0.035 : 0.045, musikBus); }
+            if (m.bass[i] !== null) { ton('triangle', hz(g + m.bass[i] - 12), t0, st * 5, 0.28, musikBus); }
+            if (i % 16 === 0) { var a = m.akkord[Math.floor(i / 16)]; for (var k = 0; k < 3; k++) { ton('sine', hz(g + a[k]), t0, st * 15, 0.04, musikBus); } }
+            if (!weich) {
+                if (i % 8 === 0) { ton('sine', [140, 50], t0, 0.12, 0.32, musikBus); }
+                if (i % 8 === 4) { krach(t0, 0.1, 0.07, 1900, 'bandpass', musikBus, 0.8); }
+                if (i % 4 === 2) { krach(t0, 0.04, 0.045, 8500, 'highpass', musikBus); }
+            } else if (i % 16 === 0) { ton('sine', [110, 50], t0, 0.2, 0.2, musikBus); }
+            musik.naechste += st; musik.schritt++;
         }
     }
-})();
+    // developer: renders n seconds of a theme's music offline and returns peak, loudness and the melody (selbsttest.js)
+    BK.klang.probe = function (mu) { var m = baueMuster(mu), noten = m.melodie.filter(function (x) { return x !== null; }), spruenge = 0; for (var i = 1; i < noten.length; i++) { if (Math.abs(noten[i] - noten[i - 1]) > 7) { spruenge++; } } return { noten: noten.length, spruenge: spruenge, tief: Math.min.apply(null, noten), hoch: Math.max.apply(null, noten), melodie: m.melodie }; };})();

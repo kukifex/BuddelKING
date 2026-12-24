@@ -166,13 +166,13 @@ button { font-family: inherit; font-weight: 900; color: inherit; border: 0; back
 .kraft-chip.neu { animation: rein 0.4s; }
 
 #kreuz { position: absolute; left: calc(18px + var(--sicher-l)); bottom: calc(18px + var(--sicher-u)); width: 210px; height: 210px; z-index: 4; opacity: 0.8; }
-#kreuz button { position: absolute; width: 76px; height: 76px; border-radius: 22px; background: rgba(255, 255, 255, 0.85); border: 4px solid var(--linie); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); }
-#kreuz button::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 14px solid transparent; }
+#kreuz [data-r] { position: absolute; width: 76px; height: 76px; border-radius: 22px; background: rgba(255, 255, 255, 0.85); border: 4px solid var(--linie); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); }
+#kreuz [data-r]::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 14px solid transparent; }
 #kreuz .k-o { left: 67px; top: 0; } #kreuz .k-o::after { border-bottom: 20px solid var(--linie); border-top: 0; transform: translate(-50%, -60%); }
 #kreuz .k-u { left: 67px; bottom: 0; } #kreuz .k-u::after { border-top: 20px solid var(--linie); border-bottom: 0; transform: translate(-50%, -40%); }
 #kreuz .k-l { left: 0; top: 67px; } #kreuz .k-l::after { border-right: 20px solid var(--linie); border-left: 0; transform: translate(-60%, -50%); }
 #kreuz .k-r { right: 0; top: 67px; } #kreuz .k-r::after { border-left: 20px solid var(--linie); border-right: 0; transform: translate(-40%, -50%); }
-#kreuz button.an { background: #ffe066; transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+#kreuz [data-r].an { background: #ffe066; transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
 #kreuz .k-mitte { position: absolute; left: 80px; top: 80px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); border: 3px solid rgba(42, 24, 56, 0.5); }
 #aktionen { position: absolute; right: calc(18px + var(--sicher-r)); bottom: calc(22px + var(--sicher-u)); z-index: 4; display: flex; flex-direction: column; gap: 22px; align-items: center; }
 .aktion { width: 92px !important; height: 92px !important; --f1: #fff; --f2: #dee2e6; --f3: #868e96; }
@@ -281,3 +281,47 @@ button { font-family: inherit; font-weight: 900; color: inherit; border: 0; back
     .welt-karte { width: 78vw; height: min(100%, 620px); }
 }
 .fenster .knopf.rund { width: 84px; height: 84px; font-size: 36px; }
+
+/* help firefly, hidden cross, waving buttons */
+#a-hilfe { --f1: #fff3bf; --f2: #ffd43b; --f3: #d08c00; }
+#a-hilfe canvas { width: 82px; height: 82px; pointer-events: none; }
+.winkt { animation: winken 0.7s ease-in-out infinite; }
+@keyframes winken { 0%, 100% { transform: rotate(-7deg) scale(1.04); } 50% { transform: rotate(7deg) scale(1.14); } }
+#kreuz-an { position: absolute; left: calc(16px + var(--sicher-l)); bottom: calc(16px + var(--sicher-u)); z-index: 4; width: 54px; height: 54px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); border: 3px solid rgba(42, 24, 56, 0.55); color: rgba(42, 24, 56, 0.75); font-size: 26px; line-height: 1; }
+#kreuz .k-mitte { padding: 0; }
+.fenster:not(.ergebnis) > div { position: relative; }#ansage.hoch { top: 24%; }
+.titel-reihe { flex-wrap: wrap; justify-content: center; row-gap: 46px; padding: 0 20px; }
+#geschenke { position: fixed; right: calc(18px + var(--sicher-r)); bottom: calc(26px + var(--sicher-u)); z-index: 6; animation: winken 1.4s ease-in-out infinite; }
+#geschenke b { position: absolute; right: -4px; top: -4px; min-width: 32px; height: 32px; line-height: 28px; border-radius: 999px; background: #fff; color: var(--linie); font-size: 19px; border: 3px solid var(--linie); text-shadow: none; }
+.lvs-karte { border-radius: 14px; border: 4px solid var(--linie); display: block; margin: 0 auto 6px; }
+.level-start h2 { margin-bottom: 0; } .level-start > p { margin: 0 0 10px; }
+.wuerfel-warte canvas { width: 150px; animation: winken 0.6s ease-in-out infinite; }
+
+/* workshop */
+#regal, #bau { background: radial-gradient(ellipse at 50% 0, #ffb35c, #e8730c 45%, #6b2f0a); }
+#regal-raster { position: absolute; left: 0; right: 0; top: calc(90px + var(--sicher-o)); bottom: 0; overflow-y: auto; touch-action: pan-y; display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; padding: 10px 26px 40px; align-content: start; }
+.regal-karte { background: rgba(255, 255, 255, 0.94); border: 5px solid var(--linie); border-radius: 26px; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.28); color: var(--linie); font-size: 22px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 230px; }
+.regal-karte canvas { border-radius: 12px; max-width: 100%; }
+.regal-karte:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28); }
+.regal-karte.leer { background: rgba(255, 255, 255, 0.35); border-style: dashed; color: #fff; }
+.regal-karte .plus { font-size: 90px; line-height: 1; }
+#bau .kopfzeile { gap: 12px; }
+#bau-melder { flex: 1; text-align: center; font-size: 22px; background: rgba(42, 24, 56, 0.75); border: 3px solid rgba(255, 255, 255, 0.85); border-radius: 999px; padding: 9px 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bau-melder.gut { background: #2b8a3e; }
+#bau-feld { position: absolute; left: 12px; right: 12px; top: calc(82px + var(--sicher-o)); bottom: calc(206px + var(--sicher-u)); display: flex; align-items: center; justify-content: center; }
+#bau-bild { border-radius: 14px; box-shadow: 0 0 0 5px var(--linie), 0 12px 24px rgba(0, 0, 0, 0.4); touch-action: none; }
+#bau-themen { position: absolute; left: 0; right: 0; bottom: calc(150px + var(--sicher-u)); display: flex; gap: 8px; padding: 4px 14px; overflow-x: auto; touch-action: pan-x; scrollbar-width: none; justify-content: safe center; }
+.bau-thema { flex: 0 0 auto; border-radius: 12px; border: 3px solid var(--linie); overflow: hidden; line-height: 0; opacity: 0.8; } .bau-thema canvas { width: 60px; height: 40px; } .bau-thema.an { box-shadow: 0 0 0 4px #fff; opacity: 1; }
+#bau-dinge { position: absolute; left: 0; right: 0; bottom: 0; height: calc(144px + var(--sicher-u)); padding: 8px 14px calc(8px + var(--sicher-u)); display: grid; grid-auto-flow: column; grid-template-rows: 1fr 1fr; gap: 6px; overflow-x: auto; touch-action: pan-x; background: rgba(42, 24, 56, 0.55); scrollbar-width: none; justify-content: safe center; }
+.bau-ding { width: 74px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); border: 3px solid transparent; color: var(--linie); font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 1px; }
+.bau-ding canvas { width: 40px; height: 40px; } .bau-ding.an { border-color: var(--linie); background: #ffe066; box-shadow: 0 0 0 3px #fff; }
+
+/* coronation */
+.finale { position: fixed; inset: 0; z-index: 40; background: #2a1838; text-align: center; animation: rein 0.5s; }
+.finale canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.finale-text { position: relative; padding-top: 7vh; font-size: clamp(26px, 4vw, 46px); text-shadow: 0 4px 0 var(--linie), 0 0 18px rgba(0, 0, 0, 0.5); }
+.finale-text b { display: block; font-size: clamp(60px, 11vw, 130px); line-height: 1; color: #ffd43b; text-shadow: 0 7px 0 #b06f00, 4px 4px 0 var(--linie), -4px 4px 0 var(--linie), 4px -3px 0 var(--linie), -4px -3px 0 var(--linie); }
+.finale .knopf { position: absolute; right: 5vw; bottom: 5vh; }
+@media (max-width: 760px) { .titel-reihe .knopf.rund { width: 74px; height: 74px; } .titel-reihe { gap: 22px; row-gap: 44px; } }
+.knopf .unter { color: #fff; }
+.titel-reihe { column-gap: 32px; }

@@ -134,6 +134,16 @@
             }
         },
         {
+            id: 'baumeister', n: 'Baumeister-Helm', quelle: 'pokal:baumeister',
+            male: function (c, K, info) {
+                var top = K.y - K.r - 0.05;
+                c.beginPath(); c.arc(K.x, K.y - 0.09, K.r * 0.98, Math.PI * 1.02, Math.PI * 1.98); c.closePath(); M.fs(c, M.verlauf(c, 0, top, 0, K.y, [0, '#ffffff', 1, '#ced4da']), L);
+                M.rr(c, K.x - 0.045, top - 0.015, 0.09, 0.2, 0.035); M.fs(c, '#ff922b', L * 0.8);
+                M.rr(c, K.x - K.r * 1.2, K.y - 0.125, K.r * 2.4, 0.055, 0.027); M.fs(c, '#ff922b', L);
+                M.stern(c, K.x + 0.14, K.y - 0.2, 0.05, 0.022, 5, Math.sin(info.t * 2) * 0.2); M.fs(c, '#ffd43b', L * 0.5);
+            }
+        },
+        {
             id: 'krone', n: 'BuddelKING-Krone', quelle: 'welt:schloss',
             male: function (c, K, info) {
                 var top = K.y - K.r - 0.02, b = K.r * 0.95, x0 = K.x - b, x1 = K.x + b, y1 = top + 0.06, y0 = top - 0.12;
@@ -209,6 +219,7 @@
     // ------------------------------------------------------------- pets: male(c, info) in a unit box, feet at 0.95, looking right
     BK.teil('begleiter', [
         { id: 'keiner', n: 'Ohne', start: true },
+        { id: 'buddelchen', n: 'Buddelchen', quelle: 'pokal:retter', male: function (c, info) { BK.maler.freund(c, 1, info.lauf !== null && info.lauf !== undefined ? info.t : 0.001, true, 1); } },
         {
             id: 'kueken', n: 'Küken', preis: 50, geschenk: true,
             male: function (c, info) {

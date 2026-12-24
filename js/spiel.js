@@ -5,7 +5,7 @@
         LEER: 0, ERDE: 1, FELS: 2, MAUER: 3, STEIN: 4, KRISTALL: 5, AUSGANG: 6, SCHATZ: 7,
         KAEFER: 8, FLITZER: 9, BALLON: 10, TNT: 11, LAVA: 12, ZAUBER: 13, TELE: 14,
         SCHL_R: 15, SCHL_B: 16, SCHL_G: 17, TUER_R: 18, TUER_B: 19, TUER_G: 20,
-        HERZ: 21, SCHILD: 22, BOMBE: 23, BOHRER: 24, UHR: 25, MAGNET: 26, TURBO: 27, LATERNE: 28
+        HERZ: 21, SCHILD: 22, BOMBE: 23, BOHRER: 24, UHR: 25, MAGNET: 26, TURBO: 27, LATERNE: 28, FREUND: 29
     };
     // level legend (see README "Level contract")
     var ZEICHEN = BK.ZEICHEN = {
@@ -13,7 +13,7 @@
         'T': T.SCHATZ, 'k': T.KAEFER, 'f': T.FLITZER, '^': T.BALLON, 'X': T.TNT, '%': T.LAVA, 'M': T.ZAUBER,
         'r': T.SCHL_R, 'u': T.SCHL_B, 'y': T.SCHL_G, 'R': T.TUER_R, 'U': T.TUER_B, 'Y': T.TUER_G,
         'H': T.HERZ, 'S': T.SCHILD, 'B': T.BOMBE, 'D': T.BOHRER, 'Z': T.UHR, 'N': T.MAGNET, 'V': T.TURBO, 'L': T.LATERNE,
-        'P': T.LEER, 'i': T.LEER
+        'P': T.LEER, 'i': T.LEER, 'F': T.FREUND
     };
     var KRAFT = BK.KRAFT = {};
     KRAFT[T.HERZ] = 'herz'; KRAFT[T.SCHILD] = 'schild'; KRAFT[T.BOMBE] = 'bombe'; KRAFT[T.BOHRER] = 'bohrer';
@@ -29,7 +29,7 @@
     function rund(c) { return c === T.STEIN || c === T.KRISTALL || c === T.MAUER || c === T.BALLON; }
     function gegner(c) { return c === T.KAEFER || c === T.FLITZER; }
     function geschuetzt(c) {      // explosions leave these alone
-        return c === T.FELS || c === T.AUSGANG || c === T.TELE || c === T.ZAUBER || c === T.SCHATZ || c === T.KRISTALL ||
+        return c === T.FELS || c === T.AUSGANG || c === T.TELE || c === T.ZAUBER || c === T.SCHATZ || c === T.KRISTALL || c === T.FREUND ||
             (c >= T.SCHL_R && c <= T.TUER_G) || (c >= T.HERZ && c <= T.LATERNE);
     }
     BK.istGegner = gegner;
@@ -43,7 +43,7 @@
             w: w, h: h, level: level,
             g: new Uint8Array(n), a: new Uint8Array(n), f: new Uint8Array(n), boden: new Uint8Array(n),
             bew: new Int32Array(n), von: new Int32Array(n),
-            p: null, tick: 0, gesammelt: 0, brauche: level.brauche || 0, gesamt: 0, schatz: false, schatzDa: false,
+            p: null, tick: 0, gesammelt: 0, brauche: level.brauche || 0, gesamt: 0, schatz: false, schatzDa: false, freunde: 0, freundeGesamt: 0,
             offen: false, ende: null, aua: null, bomben: [], spaeter: [], ereignisse: [], gegnerZahl: 0
         };
         var start = { x: 1, y: 1 }, tele = {};
@@ -59,6 +59,7 @@
                 if (ch === 'i') { s.boden[i] = 1; }
                 if (c === T.KRISTALL) { s.gesamt++; }
                 if (c === T.SCHATZ) { s.schatzDa = true; }
+                if (c === T.FREUND) { s.freundeGesamt++; }
                 if (c === T.KAEFER) { s.a[i] = 4; s.gegnerZahl++; }
                 if (c === T.FLITZER) { s.a[i] = 2; s.gegnerZahl++; }
             }
@@ -84,7 +85,7 @@
             s.von[i] = -1;
         }
         function pruefeOffen() {
-            if (!s.offen && s.gesammelt >= s.brauche) { s.offen = true; melde({ t: 'offen' }); }
+            if (!s.offen && s.gesammelt >= s.brauche && s.freunde >= s.freundeGesamt) { s.offen = true; melde({ t: 'offen' }); }
         }
         function sammleKristall(x, y, wie) {
             s.gesammelt++;
@@ -123,6 +124,7 @@
             if (c === T.LEER) { p.x = x; p.y = y; return true; }
             if (c === T.ERDE) { s.g[i] = T.LEER; p.x = x; p.y = y; p.grab = 1; melde({ t: 'grab', x: x, y: y }); return true; }
             if (c === T.KRISTALL) { s.g[i] = T.LEER; s.f[i] = 0; p.x = x; p.y = y; sammleKristall(x, y); return true; }
+            if (c === T.FREUND) { s.g[i] = T.LEER; s.freunde++; p.x = x; p.y = y; melde({ t: 'freund', x: x, y: y, n: s.freunde }); pruefeOffen(); return true; }
             if (c === T.SCHATZ) { s.g[i] = T.LEER; s.schatz = true; p.x = x; p.y = y; melde({ t: 'schatz', x: x, y: y }); return true; }
             if (c >= T.HERZ && c <= T.LATERNE) { s.g[i] = T.LEER; p.x = x; p.y = y; kraft(c, x, y); return true; }
             if (c >= T.SCHL_R && c <= T.SCHL_G) {
@@ -136,7 +138,7 @@
             }
             if (c === T.AUSGANG) {
                 if (s.offen) { p.x = x; p.y = y; s.ende = 'sieg'; melde({ t: 'sieg', x: x, y: y }); return true; }
-                melde({ t: 'zu', was: 'ausgang', fehlt: s.brauche - s.gesammelt, x: x, y: y }); return false;
+                melde({ t: 'zu', was: 'ausgang', fehlt: Math.max(0, s.brauche - s.gesammelt), freunde: s.freundeGesamt - s.freunde, x: x, y: y }); return false;
             }
             if (gegner(c)) { autsch('gegner', x, y); return false; }
             if (c === T.LAVA) { melde({ t: 'heiss', x: x, y: y }); return false; }
@@ -182,7 +184,7 @@
             if (ok) {
                 p.zug = true;
                 var weiter = zelle(p.x + DX[r], p.y + DY[r]);
-                var geht = weiter === T.LEER || weiter === T.ERDE || weiter === T.KRISTALL || weiter === T.SCHATZ || (weiter >= T.SCHL_R && weiter <= T.SCHL_G) || (weiter >= T.HERZ && weiter <= T.LATERNE) || (weiter === T.AUSGANG && s.offen);
+                var geht = weiter === T.LEER || weiter === T.ERDE || weiter === T.KRISTALL || weiter === T.SCHATZ || weiter === T.FREUND || (weiter >= T.SCHL_R && weiter <= T.SCHL_G) || (weiter >= T.HERZ && weiter <= T.LATERNE) || (weiter === T.AUSGANG && s.offen);
                 var auf = s.boden[idx(p.x, p.y)] && s.g[idx(p.x, p.y)] === T.LEER && geht;     // only slide when there is room: no lost tick in front of a wall
                 if (auf && !s.ende) { if (!p.rutsch) { melde({ t: 'rutsch' }); } p.rutsch = r; } else { p.rutsch = 0; }
             } else { p.rutsch = 0; }
@@ -372,7 +374,7 @@
         s.kopie = function () {
             var p = s.p;
             return {
-                g: s.g.slice(), a: s.a.slice(), f: s.f.slice(), tick: s.tick, gesammelt: s.gesammelt, schatz: s.schatz, offen: s.offen,
+                g: s.g.slice(), a: s.a.slice(), f: s.f.slice(), tick: s.tick, gesammelt: s.gesammelt, schatz: s.schatz, freunde: s.freunde, offen: s.offen,
                 p: {
                     x: p.x, y: p.y, blick: p.blick, richtung: p.richtung, herzen: p.herzen, schild: p.schild, bomben: p.bomben, bohrer: p.bohrer,
                     stopp: p.stopp, magnet: p.magnet, turbo: p.turbo, licht: p.licht, unverw: p.unverw, rutsch: p.rutsch,
@@ -384,7 +386,7 @@
         };
         s.zurueck = function (k) {
             s.g.set(k.g); s.a.set(k.a); s.f.set(k.f);
-            s.tick = k.tick; s.gesammelt = k.gesammelt; s.schatz = k.schatz; s.offen = k.offen;
+            s.tick = k.tick; s.gesammelt = k.gesammelt; s.schatz = k.schatz; s.freunde = k.freunde; s.offen = k.offen;
             var q = k.p, p = s.p;
             for (var key in q) { if (key !== 'schluessel') { p[key] = q[key]; } }
             p.schluessel = { r: q.schluessel.r, u: q.schluessel.u, y: q.schluessel.y };

@@ -91,13 +91,13 @@
 
         // ---- a full round: solve garten-1, result, gift, wardrobe
         BK.nurLoeser = true;
-        await ladeSkript('js/pruefen.js');
+        await ladeSkript('js/loeser.js');
         var lv = BK.welten[0].level[0], los = BK.loese(lv, 'alle');
         pruef(los.geloest, 'garten-1 lösbar (' + los.zuege + ' Züge)');
         var muenzenVor = BK.stand.muenzen;
         BK.spielStart(0, 0, null);
         BK.testZuege(los.weg);
-        await warte(6000);
+        await warte(3800);
         pruef(!BK.$('schicht').hidden, 'Ergebnisfenster offen');
         pruef(BK.stand.level['garten-1'] && BK.stand.level['garten-1'].fertig, 'garten-1 gespeichert als geschafft');
         pruef(BK.stand.level['garten-1'] && BK.stand.level['garten-1'].sterne.every(Boolean), 'drei Sterne');
@@ -110,9 +110,77 @@
             var box = document.querySelector('.geschenk-box');
             pruef(!!box, 'Geschenk-Box da');
             if (box) { box.click(); await warte(200); }
-            pruef(BK.stand.zahl.geschenke === 1, 'Geschenk geöffnet');
+            pruef(BK.stand.zahl.geschenke === 1 && BK.stand.geschenke.length === 0, 'Geschenk geöffnet');
         }
         BK.ui.zu();
+        // a save game of version 1.0.2 goes on
+        versuch('Alter Spielstand', function () {
+            var merk = BK.stand, alt = localStorage.getItem('buddelking-1'), fr = BK.url.frisch; BK.url.frisch = '';
+            localStorage.setItem('buddelking-1', JSON.stringify({ muenzen: 77, level: { 'garten-1': { fertig: true, sterne: [true, true, false] } }, besitz: { 'hut:kappe': true }, neu: {}, figur: { koerper: 'fuchs', farbe: 'orange', augen: 'gross', hut: 'helm', outfit: 'latzhose', werkzeug: 'schaufel', spur: 'keine', begleiter: 'keiner', jubel: 'huepfer' }, ausruestung: 'nichts', pokale: { erster: true }, zahl: { kristalle: 9, level: 1, kraefte: {} }, ton: true, musik: true, erstesMal: false }));
+            BK.laden(); var s = BK.stand;
+            pruef(s.muenzen === 77 && s.level['garten-1'].sterne[1] && s.figur.koerper === 'fuchs' && s.pokale.erster && s.zahl.freunde === 0 && Array.isArray(s.geschenke) && Array.isArray(s.eigene) && s.kreuz === true && !!s.tag, 'Spielstand aus 1.0.2 bleibt erhalten');
+            if (alt === null) { localStorage.removeItem('buddelking-1'); } else { localStorage.setItem('buddelking-1', alt); }
+            BK.url.frisch = fr; BK.stand = merk;
+        });
+        // a gift that is not opened is kept
+        versuch('Geschenk bleibt', function () {
+            var lv2 = BK.levelGeschafft(BK.welten[0], 1, { kristalle: 5, gesamt: 7, brauche: 5, schatz: false, schatzDa: true, autsch: 0 });
+            pruef(lv2.geschenk && BK.stand.geschenke.length === 1, 'nicht geöffnetes Geschenk wird aufgehoben');
+            pruef(BK.geschenkPool().indexOf(lv2.geschenk) < 0, 'aufgehobenes Geschenk nicht doppelt im Topf');
+        });
+        BK.menue.titel(); pruef(!BK.$('geschenke').hidden, 'Geschenke-Knopf auf dem Titelbild');
+        BK.$('geschenke').click(); await warte(150); var b2 = document.querySelector('.geschenk-box'); if (b2) { b2.click(); await warte(150); }
+        pruef(BK.stand.geschenke.length === 0, 'aufgehobenes Geschenk geöffnet'); BK.ui.zu();
+        // the friend that has to be rescued
+        versuch('Buddelchen', function () {
+            var s = BK.Spiel({ brauche: 1, karte: ['#######', '#P*F.E#', '#######'] });
+            s.schritt({ r: 2 }); pruef(!s.offen, 'Tor bleibt zu ohne Buddelchen'); s.schritt({ r: 2 }); pruef(s.offen && s.freunde === 1, 'Tor offen mit Buddelchen');
+        });
+        pruef(BK.loese({ brauche: 1, karte: ['##########', '#r......P#', '########*#', '#E.R.....#', '##########'] }, 'noetig', 4000).geloest, 'Löser holt den Schlüssel für die Tür vor dem Tor');
+        // help firefly: a way in every first level, and a proven dead end
+        for (var hw = 0; hw < 10; hw++) {
+            var antwort = null, hs = BK.Spiel(BK.welten[hw].level[0]), hc = document.createElement('canvas').getContext('2d');
+            BK.hilfe.frage(hs, function (a) { antwort = a; });
+            for (var hi = 0; hi < 400 && !antwort; hi++) { BK.hilfe.male(hc, 40, 0.016, hs); if (hi % 40 === 39) { await warte(0); } }
+            pruef(antwort === 'weg', 'Glühwürmchen findet einen Weg in ' + BK.welten[hw].id + '-1 (' + antwort + ')');
+        }
+        var fest = null, fs = BK.Spiel({ brauche: 1, karte: ['#######', '#P.#*E#', '#######'] }); BK.hilfe.frage(fs, function (a) { fest = a; });
+        for (hi = 0; hi < 50 && !fest; hi++) { BK.hilfe.male(document.createElement('canvas').getContext('2d'), 40, 0.016, fs); } pruef(fest === 'fest', 'Glühwürmchen erkennt die Sackgasse'); BK.hilfe.aus();
+        // finger control: round a corner through a tunnel, straight into earth, along the wall when blocked
+        versuch('Finger', function () {
+            function richtung(karte, zx, zy) {
+                BK.spielFrei({ name: 'x', brauche: 1, karte: karte }, 'garten', { art: 'test', titel: 'Test', zurueck: function () { } });
+                BK.grafik.flug = null; var q = BK.grafik.aufSchirm(zx + 0.5, zy + 0.5), f = BK.$('spielbild');
+                f.dispatchEvent(new MouseEvent('mousedown', { clientX: q.x, clientY: q.y, bubbles: true })); var r = BK.steuer.zumFinger();
+                window.dispatchEvent(new MouseEvent('mouseup', {})); BK.steuer.loslassen(); return r;
+            }
+            pruef(richtung(['#######', '#P#  *#', '# # #.#', '#   #E#', '#######'], 5, 1) === 3, 'Finger: durch den Gang um die Ecke');
+            pruef(richtung(['#######', '#P....#', '#..*.E#', '#######'], 4, 1) === 2, 'Finger: gerade in die Erde');
+            pruef(richtung(['#######', '#P#...#', '#..*.E#', '#######'], 5, 2) === 3, 'Finger: an der Wand entlang statt hängen bleiben');
+        });
+        // workshop
+        BK.baukasten(); BK.bauTest.bauen(0); BK.bauTest.setze('*', 5, 5); await warte(900);
+        pruef(BK.$('bau-melder').className === 'gut', 'Baukasten: schaffbar erkannt (' + BK.$('bau-melder').textContent + ')');
+        [9, 10, 11].forEach(function (y) { for (var x = 1; x < 19; x++) { if (y < 10) { BK.bauTest.setze('#', x, 8); } } }); await warte(1200);
+        pruef(BK.$('bau-melder').className === 'fehlt', 'Baukasten: versperrtes Tor erkannt (' + BK.$('bau-melder').textContent + ')');
+        pruef(BK.stand.eigene[0] && BK.stand.eigene[0].karte.length === 11, 'Baukasten: Level gespeichert');
+        BK.baukasten(); pruef(document.querySelectorAll('.regal-karte').length === 6, 'Regal mit 6 Plätzen');
+        // level generator: every difficulty, time and quality; daily level is the same for the same day
+        B.zahlen.wuerfeln = [];
+        for (var stf = 1; stf <= 5; stf++) {
+            var t0 = performance.now(), lvz = await new Promise(function (r) { BK.wuerfeln(1000 + stf, stf, function (l, th, v) { r({ l: l, th: th, v: v }); }, ['garten', 'meer']); });
+            B.zahlen.wuerfeln.push({ stufe: stf, versuche: lvz.v, ms: Math.round(performance.now() - t0) });
+            pruef(BK.loese(lvz.l, 'alle', 20000).geloest, 'Würfel-Level Stufe ' + stf + ' lösbar');
+        }
+        var gl1 = await new Promise(function (r) { BK.wuerfeln(20261224, 2, r, ['garten']); }), gl2 = await new Promise(function (r) { BK.wuerfeln(20261224, 2, r, ['garten']); });
+        pruef(JSON.stringify(gl1) === JSON.stringify(gl2), 'Tages-Level ist am selben Tag gleich');
+        // music: singable (few big jumps), different per world
+        var weisen = {}; Object.keys(BK.themen).forEach(function (id) { var p = BK.klang.probe(BK.themen[id].musik); weisen[JSON.stringify(p.melodie)] = 1; if (p.noten < 40 || p.spruenge > p.noten * 0.12) { fehler('Musik ' + id + ': ' + p.noten + ' Noten, ' + p.spruenge + ' Sprünge'); } });
+        pruef(Object.keys(weisen).length === Object.keys(BK.themen).length, 'jede Welt hat ihre eigene Melodie');
+        // coronation
+        BK.finale(function () { }); await warte(1700); pruef(!!document.querySelector('.finale') && BK.stand.figur.hut === 'krone' && BK.besitzt('hut', 'krone'), 'Krönung mit Krone');
+        document.querySelector('.finale .knopf').click(); await warte(50); pruef(!document.querySelector('.finale'), 'Krönung schließt');
+        BK.stand.zahl.geschenke = 1;
         // rewind: snapshot round trip
         versuch('Zurückspulen', function () {
             var s = BK.Spiel(BK.welten[0].level[1]);

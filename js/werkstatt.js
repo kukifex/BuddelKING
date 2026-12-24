@@ -166,6 +166,13 @@
         BK.geschenkZeigen(g, function () { baueReiter(); baueRaster(); });
     });
 
+    // gifts that were won but not opened yet: shown as a badge on the menus
+    BK.geschenkeOeffnen = function (nachher) {
+        var k = BK.stand.geschenke[0]; if (!k) { if (nachher) { nachher(); } return; }
+        var t = BK.findeTeil(k.split(':')[0], k.split(':')[1]);
+        if (!t) { BK.stand.geschenke.shift(); BK.geschenkeOeffnen(nachher); return; }
+        BK.geschenkZeigen(t, function () { BK.geschenkeOeffnen(nachher); });
+    };
     // gift reveal (used by the wardrobe egg and after levels)
     BK.geschenkZeigen = function (teil, weiter) {
         var f = BK.el('div');
@@ -178,6 +185,7 @@
         box.addEventListener('click', function () {
             BK.klang.sfx('geschenk');
             BK.gib(teil.slot, teil.id);
+            var gi = BK.stand.geschenke.indexOf(teil.slot + ':' + teil.id); if (gi >= 0) { BK.stand.geschenke.splice(gi, 1); }
             BK.stand.zahl.geschenke++;
             if (window.NUTZUNG) { NUTZUNG.ereignis('teil', teil.slot + ':' + teil.id, 'geschenkt', BK.SLOT_NAME[teil.slot] + ': ' + teil.n); }
             BK.pokaleCheck().forEach(function (pk) { BK.ui.toast('Pokal: ' + pk.n + ' ' + pk.ico); });

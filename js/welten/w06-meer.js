@@ -22,7 +22,7 @@ BK.welt({
         },
         {
             name: 'Blasen schubsen', brauche: 11,
-            tipp: 'Schieb die Blasen weiter. Unter einem Loch schwimmen sie nach oben weg!',
+            tipp: 'Schieb die Blasen unter ein Loch, dann schwimmen sie weg. Unten wartet ein Buddelchen auf dich!',
             karte: [
                 '########################',
                 '###### ##### ##### #####',
@@ -32,7 +32,7 @@ BK.welt({
                 '##.#####.####.#####.####',
                 '#..*....*....*....*..T.#',
                 '####.#####.#####.####.##',
-                '#.*....*....*....*...E.#',
+                '#F*....*....*....*...E.#',
                 '########################'
             ]
         },
@@ -144,23 +144,25 @@ BK.welt({
             ]
         },
         {
-            name: 'Tiefsee-Höhle', brauche: 16,
-            tipp: 'Schwimm von Insel zu Insel. Pass auf fallende Steine auf! Ganz unten rechts liegt ein Magnet.',
+            // a giant fish of coral, buried in the sand: the way in is the mouth on the left, the heart is its eye,
+            // two little friends sit in the belly, the chest in the tail
+            name: 'Tiefsee-Höhle', brauche: 15,
+            tipp: 'Die Höhle sieht aus wie ein Riesenfisch! Er hat zwei Buddelchen verschluckt. Geh durch sein Maul hinein!',
             karte: [
                 '################################',
-                '#P                             #',
-                '#  .O..    ....    ..O.   .... #',
-                '#  .**.    .*..    ..*.   *..* #',
-                '#  ####    ####    ####   #### #',
-                '#                              #',
-                '#  ....    .O..    ....   .O.. #',
-                '#  *..*    .*..    ..*.   .**. #',
-                '#  ####    ####    ####   #### #',
-                '#        H                     #',
-                '#  ..O.    ....    .O..   .... #',
-                '#  ..*.    *..*    .**.   .*T. #',
-                '#  ####    ####    ####   #### #',
-                '#..*.....*.....*.....*.....E..N#',
+                '#P...*...........*......O..*...#',
+                '#.......#############.....*....#',
+                '#..O..###...........###......###',
+                '#....##..   ..*..O...##....##..#',
+                '#*..##... H .........*##..##.*.#',
+                '#..##....   *....F..*..####....#',
+                '#......*......O...........*..T.#',
+                '#..##.....*.......*.O..####....#',
+                '#*..##.......*..F.....##..##.*.#',
+                '#....##..O......*....##....##..#',
+                '#.....###.*..O......###......###',
+                '#..O....#############...*..^...#',
+                '#^...*......*....*.......*...E.#',
                 '################################'
             ]
         },

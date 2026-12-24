@@ -1,224 +1,243 @@
-/* BuddelKING - world 9 "Weltraum": levels. New here: time stop Z. Portals between planets, dark nebulae, moon bubbles.
-   Empty tunnels (' ') are "open space": the main routes, so the child sees the way and the checker's search stays small. */
+/* BuddelKING - world 9 "Weltraum": levels. New here: time stop Z. Portals between planets, moon bubbles, UFO orbits.
+   Rock is outer space or the hull of a ship, earth is moon dust; every map is a picture (planets, crescent, rocket, comet ...). */
 BK.welt({
     id: 'weltall', nr: 9, name: 'Weltraum', thema: 'weltall',
     level: [
         {
             // aha: the clock freezes everything - the gems float over the lava until time runs again
-            name: 'Die Zauber-Uhr', brauche: 11,
+            name: 'Die Zauber-Uhr', brauche: 14,
             tipp: 'Geh zuerst zur Uhr! Dann bleibt alles in der Luft stehen. Schnell die schwebenden Kristalle holen!',
             karte: [
-                '##########################',
-                '#PZ  *  *  *  *   #.....T#',
-                '###               #.O..O.#',
-                '#..   O     O     #.*..*.#',
-                '#..               .......#',
-                '#..%%%%%%%%%%%%%%%#......#',
-                '#..###############.......#',
-                '#..*..O..*...O..*..O...*.#',
-                '#.....*......*.....*.....#',
-                '#..*..........E.......*..#',
-                '#........................#',
-                '##########################'
-            ]
-        },
-        {
-            // aha: four planets and a moon, linked only by portals
-            name: 'Portal-Planeten', brauche: 22,
-            tipp: 'Jeder Planet hat ein Portal. Lauf hinein und du kommst auf einem anderen Planeten raus!',
-            karte: [
-                '################################',
-                '#P  *  O ############## O  *  *#',
-                '#  O. *. ############## .* . O.#',
-                '# *.  .* 1############1 *. O*. #',
-                '# .*  O. ######4###########*.  #',
-                '# *.  .*####      ###  *   .  ##',
-                '####4##### *  T ##########2#####',
-                '############*  O  ##############',
-                '#####2######.* *  ##############',
-                '#    * O  ############ *  O  * #',
-                '# O  * . *3##########3 . *.  O #',
-                '# *  O  *.############  *.  *. #',
-                '# .  *  . ############        E#',
-                '################################'
-            ]
-        },
-        {
-            // aha: a moon bubble holds up a boulder - push the bubble away and the boulder cools the lava
-            name: 'Mondblasen', brauche: 26,
-            tipp: 'Schubs die Mondblase zur Seite. Dann plumpst der Stein in die Lava und der Weg ist frei!',
-            karte: [
                 '############################',
-                '#P  *  # ^  ^ #  *   # *  T#',
-                '# O .O #      # O. O # O * #',
-                '# *  * # *  * # *  * # .*. #',
-                '# .  . # .  . # .  . #  .  #',
-                '#  O   # *  O #* O  *# * O #',
-                '#  * * # O  * #. *  .# . * #',
-                '#  . .#O#.* .#O# .  #O#  . #',
-                '#*     ^  .   ^   *  ^     #',
-                '#  *   %  *  *%*   E %*    #',
-                '# *. O # *. *.#.* O  #.*   #',
-                '# . *. # . O. # . .* # . * #',
+                '#PZ             #...O...*T.#',
+                '###  *   O   *  #.*.....O..#',
+                '#..    *   *    #.O...*....#',
+                '#..  O   *   O  #.....O..*.#',
+                '#..%%%%%%%%%%%%%#..*.......#',
+                '#..##############.....O....#',
+                '#....O.........O......*..O.#',
+                '#....*....*..........O.....#',
+                '#.O......O.....*........*..#',
+                '#......*....O.....*..O.....#',
+                '#..*.........E.........*...#',
                 '############################'
             ]
         },
         {
-            // aha: the clock stops the circling ufos, so you can slip into their gem islands
-            name: 'Ufo-Karussell', brauche: 20,
-            tipp: 'Die Ufos fliegen im Kreis. Nimm eine Uhr, dann bleiben sie stehen. Aber nicht anfassen!',
-            karte: [
-                '##############################',
-                '#P.......O....*....O.........#',
-                '#........*.........*.........#',
-                '#..f    ......O.......    f..#',
-                '#Z. *O* ......*....... *.* ..#',
-                '#.. *.* .....O........ .*. ..#',
-                '#..     .*........Z...     ..#',
-                '#.*...O.....    k.....*....O.#',
-                '#...*....... *O* ..O.....*..Z#',
-                '#.O......... *.* ..*.........#',
-                '#.*.........     .......*....#',
-                '#...*.....................*.T#',
-                '#.........E..........*.......#',
-                '##############################'
-            ]
-        },
-        {
-            // aha: dark side of the moon - find the lantern, then hop through the crater portals
-            name: 'Dunkle Mondseite', brauche: 23, dunkel: true,
-            tipp: 'Hier ist es dunkel. Hol dir zuerst die Laterne! Die Portale bringen dich zu anderen Kratern.',
-            karte: [
-                '##############################',
-                '#P   *    # *      #   T     #',
-                '# O  LO   # O  *             #',
-                '# *   *   # . O.*  # O  *    #',
-                '# . O .   #   . 1  # *  .O   #',
-                '#  *. *        *   # .  2.*  #',
-                '#  .  .* # O   .* ## O    *  #',
-                '#    O . # . *  O ## *  * .  #',
-                '########################### ##',
-                '#  O    *     O       *      #',
-                '#  *    .     *    O  . O    #',
-                '#  . *   O    .    *    .*   #',
-                '#   2.   *     O   . * 1 .   #',
-                '# *     *.    E.     .*      #',
-                '#                            #',
-                '##############################'
-            ]
-        },
-        {
-            // aha: each shaft hides shooting-star gems under a boulder - keep running or freeze time
-            name: 'Sternschnuppen', brauche: 23,
-            tipp: 'In den Schächten warten Kristalle. Oben liegt ein Stein: lauf schnell wieder runter – oder nimm die Uhr!',
-            karte: [
-                '################################',
-                '#P   #####################     #',
-                '# Z  #O##O##O##O##O##O##O# O   #',
-                '#    #*##*##*##*##*##*##*# *  T#',
-                '# O  #*##*##*##*##*##*##*# . * #',
-                '# *  #.##.##.##.##.##.##.#  O. #',
-                '# .  # ## ## ## ## ## ## #  * Z#',
-                '#                           .  #',
-                '# *                         *  #',
-                '# .O *  *  *  O  *  *  O  * .  #',
-                '# *. .  . *.  .  .* .  .  *  E #',
-                '################################'
-            ]
-        },
-        {
-            // aha: a boulder pushed onto the ice slides on its own - and drops through the hole into the lava
-            name: 'Kometen-Eisbahn', brauche: 23,
-            tipp: 'Auf dem Eis rutschst du bis zum nächsten Halt. Schieb den Stein aufs Eis – plumps, die Lava ist weg!',
-            karte: [
-                '##############################',
-                '#P *    ii*iiiii*iiii   *    #',
-                '# O#   ############### O#    #',
-                '# *  O  iiiii*iiiiiii  *  *  #',
-                '# #  . ############### #O #* #',
-                '# V    Oiiiiiiiiiiii #  *  # #',
-                '#  *   ############# # O# *  #',
-                '## #################%#### ####',
-                '# *  O   *   *   #***# O   * #',
-                '# #* .  *#   #   #*T*# *   * #',
-                '#  #  * #        ##### # E # #',
-                '#  *  # O       *  .    *    #',
-                '##############################'
-            ]
-        },
-        {
-            // aha: keys open the airlocks, a boulder on the fuel crate blasts the vault open
-            name: 'Raumstation', brauche: 28,
-            tipp: 'Schlüssel öffnen die Schleusen. Ein Stein auf der Kiste macht BUMM – und der Bohrer bohrt durch Mauern!',
+            // aha: four round planets and a moon, linked only by portals; the exit waits in the moon in the middle
+            name: 'Portal-Planeten', brauche: 30,
+            tipp: 'Jedes Portal bringt dich auf einen anderen Planeten. Im Mond in der Mitte wartet ein kleiner Freund!',
             karte: [
                 '##################################',
-                '#P  *      # *   O    #  *  O    #',
-                '# O #O  *  # # * .====# O#  .*   #',
-                '# *  *     # O # X=u*=# . *  *   #',
-                '# # r#     # .    ====#   #  #   #',
-                '#          R          U       1  #',
-                '#  *  O  * # O  *   * # *  *   O #',
-                '##################################',
-                '#  *    O  # *  O  *  # O  *   O #',
-                '# O# *  .  # # *.  #  # .*   * . #',
-                '# *  1     =#O #    * Y *#   # * #',
-                '# #       D=y**  O  # # # *  O # #',
-                '# *   O  * ##*#  .  * # * #  .*  #',
-                '# # * .  # # #      #E# #       T#',
+                '####.P.*.################.....####',
+                '##.....O...############..     ..##',
+                '#..O.*....O.##########.1. *O* .*.#',
+                '#.*..O..1.*.##########.*. ... .O.#',
+                '#.*.......*.###....###.*.f    .*.#',
+                '##.O.2..O.*###.*..*.###..*..3.*.##',
+                '####.*...####..O..O..####..*..####',
+                '#############*..E..5.#############',
+                '####..*..####...F..*.####..*..####',
+                '##.O...O..*###O....*###..3.O..*.##',
+                '#.*..2..*.O.###.**.###.*.......O.#',
+                '#.O.....O.*.##########.4.==X...*.#',
+                '#.*.*.O.....##########*..=T=..5..#',
+                '##....*.4..############..===.*..##',
+                '####.*.*.################..*..####',
                 '##################################'
             ]
         },
         {
-            // aha: the magnet pulls star dust even out of solid rock
-            name: 'Sternennebel', brauche: 27, dunkel: true,
-            tipp: 'Im Nebel ist es dunkel – nimm die Laterne. Der Magnet holt Kristalle sogar aus dem Felsen!',
+            // aha: meteors lie in the craters on a moon bubble - push the bubble away and the meteor cools the lava below (or hits the ufo)
+            name: 'Mondblasen', brauche: 26,
+            tipp: 'Schubs die Mondblase zur Seite und geh wieder weg. Dann plumpst der Stein in die Lava und der Weg nach unten ist frei!',
+            karte: [
+                '##############################',
+                '#P...     ....T.....     ....#',
+                '#.*...   .....O......   .*...#',
+                '#..O..#O#...*....O.*.#O#..O..#',
+                '#.*... ^ ..*...*....* ^ ...*.#',
+                '#######%##############%#######',
+                '#..*...*..O..#O#..O.*.....*..#',
+                '#....O.*....* ^ *......O..*..#',
+                '#.*..*.O..*..# #..*..O....O..#',
+                '#..O*.                 .*..*.#',
+                '#.*....f    ...*...    ...O..#',
+                '#....*........O.O...*.....*..#',
+                '#.....*...*...*.*...O...*..E.#',
+                '##############################'
+            ]
+        },
+        {
+            // aha: the clock stops the circling ufos, so you can slip onto their gem islands
+            name: 'Ufo-Karussell', brauche: 22,
+            tipp: 'Die Ufos fliegen im Kreis. Nimm eine Uhr, dann bleiben sie stehen. Hol den kleinen Freund aus der Mitte!',
+            karte: [
+                '##############################',
+                '#P.......O....*....O.........#',
+                '#...     .*..O.O..*.     ..*.#',
+                '#..  *O*  ...*...*.  *O*  .O.#',
+                '#Z.  ...  .O.....O.  ...  .*.#',
+                '#..  ...f ......... f...  ...#',
+                '#.*.     ...*...*...     .O..#',
+                '#.O...*.....O...O.....*...*.Z#',
+                '#.*...O...        ...O.......#',
+                '#....*...  .O..O.  ..*...O...#',
+                '#.O......  ..F...  ....O.*.O.#',
+                '#.*....*.  ......  ....*...*.#',
+                '#...O..Z.k ......  .Z..O.....#',
+                '#...*.*...        ...*...*...#',
+                '#......O...*..E.*..O.......T.#',
+                '##############################'
+            ]
+        },
+        {
+            // aha: the map is a crescent moon; two tiny stars beside it are reached only by portal and hide the lost babies
+            name: 'Dunkle Mondseite', brauche: 26, dunkel: true,
+            tipp: 'Hier ist es dunkel. Hol dir zuerst die Laterne! Die Portale bringen dich zu zwei kleinen Freunden auf den Sternen.',
+            karte: [
+                '################################',
+                '##########..*...O..*.###########',
+                '#######.*..O.....*....L..P######',
+                '#####..O...*..O...*..###########',
+                '###.*....O.*..O.################',
+                '##..O.*....*.###################',
+                '##*.O..1.*..####################',
+                '#.......*O.#####.*.#####*.*#####',
+                '#.      .*.####*.1.*###.F...####',
+                '#.. k   ...####..O..###.O.2.####',
+                '#*..*..O..*#####.F.#####.*.#####',
+                '##.O...*....####################',
+                '##...*...2.O.###################',
+                '###.O...*..O.*..################',
+                '#####..*..O....*...O.###########',
+                '#######.*..O..*...O..*..E#######',
+                '##########.T..*....*.###########',
+                '################################'
+            ]
+        },
+        {
+            // aha: the map is a rocket: engine, tank and cabin are closed by brick walls, falling boulders on fuel crates open them
+            name: 'Die große Rakete', brauche: 26,
+            tipp: 'Lass einen Stein auf die Kiste plumpsen. Bumm, die nächste Kammer ist offen! Vorne in der Spitze ist das Tor.',
             karte: [
                 '####################################',
-                '#P L     *      O     *      O    *#',
-                '#   N  #### * . . .   . O    .    .#',
-                '# *    #**# . ^   ^   ^ .*     *   #',
-                '# .    ####              .O    *   #',
-                '# O                       . *  .   #',
-                '# *            * * * *      .      #',
-                '# .            . . . .   ######    #',
-                '#  *              *      #****#    #',
-                '#                      N ######    #',
-                '##### ######### ################ ###',
-                '# *          *        *      *    E#',
-                '# . ####  N  .  *     .##### . O   #',
-                '#   #**#        .      #***#   .   #',
-                '#   ####     O         #####   *   #',
-                '# *          *          *    T .   #',
-                '# .    O     .   *      .          #',
+                '###..P*#############################',
+                '####.*....##########################',
+                '#####.O...O.*#######################',
+                '########*....*=..*....=.....########',
+                '#######.O...*O=*.....*=.*.O...######',
+                '###%%..O...*..=...O...=..   ..*.####',
+                '#%%%%.N..*...X=..*....=.. S ..O..*.#',
+                '#%*%%..*.O....=..XXXXX=.*......*.E.#',
+                '###*%....*..O.=*......=..O.*..O.####',
+                '#######*..O...=. k   .=.*.O.*.######',
+                '########..*...=D.*.*..=..O.*########',
+                '#####.*..O*.*#######################',
+                '####..O.*.##########################',
+                '###T.*.#############################',
                 '####################################'
             ]
         },
         {
-            // finale of space: portals everywhere, caged ufos for bombs, a frozen ufo ring
-            name: 'Galaxie-Rundflug', brauche: 42,
-            tipp: 'Flieg durch alle Portale! Lass die Steine auf die Kisten fallen – dann werden die gefangenen Ufos zu Kristallen!',
+            // aha: the map is a comet with three tails of ice and a hot core; a boulder pushed onto the ice slides on alone and cools the lava over the treasure
+            name: 'Der Eis-Komet', brauche: 21,
+            tipp: 'Rutsch auf dem Eis bis zum Kometen! Der Kern ist heiß. Lass einen Stein von oben hineinplumpsen.',
+            karte: [
+                '####################################',
+                '####################################',
+                '######..*..#########################',
+                '####.O..*................###########',
+                '###*...OO.O.O..iii*iiii*iiiii#######',
+                '##.O............O.*...O..*.O.*.#####',
+                '##*...#%%%%#.O...................###',
+                '#.*...#*..*#.*..iiiiiiiiiiiiiiO.*.##',
+                '#.O...#.E.*#...#%###############..P#',
+                '#..*..#*...#.O.#T#..*....O...*..O.*#',
+                '#.....######.*..#...............O..#',
+                '##.O..............iiiiiiiiikii.#####',
+                '##..*.     .O*...............#######',
+                '###... f   .....*...O..*..##########',
+                '####.*...O.......*.....#############',
+                '######.*...#########################',
+                '####################################'
+            ]
+        },
+        {
+            // aha: a dark space station: a long corridor with four modules, one key opens the way to the next, the fourth module needs the drill
+            name: 'Die Raumstation', brauche: 34, dunkel: true,
+            tipp: 'Auf der Raumstation ist das Licht aus. Hol die Laterne! Dann such die Schlüssel für die bunten Türen.',
+            karte: [
+                '##################################',
+                '###..*....O.*.######.*..O...*..###',
+                '##*..       .O*####..O..*...O.*.##',
+                '##..O  *u*  ...####.*..O.E.O..*.##',
+                '##*..  ... f.*.####..*..*.*..H..##',
+                '###.*.     .D.######.*.O.....*.###',
+                '####R####################Y########',
+                '##.*...O....*......O...*.....*..##',
+                '#..O...*.P.L...O..*....O..*...O..#',
+                '#.*..O..*....O.       k..*..O..*.#',
+                '##..*...O....*.......O...*..O.r.##',
+                '########==###############U########',
+                '###..*.....O..######.*..O.B.*..###',
+                '##.*.O.*.O..*..####O.===.*..O..*##',
+                '##..T..O.*...O.####..=y=X...*.O.##',
+                '###.*....*..*.######*===..*....###',
+                '##################################'
+            ]
+        },
+        {
+            // aha: the map is a planet with a ring; two ufos race around the ring, the exit lies in the middle; meteors above the ring can be dropped on them
+            name: 'Der Ringplanet', brauche: 32,
+            tipp: 'Auf dem Planetenring sausen Ufos im Kreis. Lass sie vorbei oder wirf einen Stein auf sie! In der Mitte ist das Tor.',
+            karte: [
+                '####################################',
+                '###.P.#########..*...###############',
+                '#*.O...*#####.O...*..O.#############',
+                '#..*.1..###*.Z.O.1..*..O.###########',
+                '###..*####.*O....O....O.*.##########',
+                '#######O*..................*O#######',
+                '####.*.....             k.....*.####',
+                '##.O..      ..*..O.*..O.      ..*.##',
+                '#*..  .*..O..*...E...*..O...*.  ...#',
+                '#..*  ......*...O...*..*......  *.O#',
+                '##.*..      ............      .O*.##',
+                '####..*.O..k             ..*..O.####',
+                '#######....*...O......*...O..#######',
+                '##########.*....O...*..O..####.*.###',
+                '###########..O.*..2..*..O###.O..H.*#',
+                '#############*.Z..O..*.#####*..2.O.#',
+                '###############..*.*.#########.T.###',
+                '####################################'
+            ]
+        },
+        {
+            // aha: the grand tour: seven heavenly bodies, each with one idea of this world, the exit is inside the sun in the middle
+            name: 'Galaxie-Rundflug', brauche: 40,
+            tipp: 'Flieg mit den Portalen durch die ganze Galaxie! Rette drei kleine Freunde. Das Tor ist mitten in der Sonne.',
             karte: [
                 '########################################',
-                '#P   *   O  ##  *   O   * ## *  *  * * #',
-                '# O  # * .  ## O# * .   #    #  #  # # #',
-                '# *  O #   *## . *# O     ##   *  *    #',
-                '# #  .     ##3  *#  .     ##   #  #  O #',
-                '#                         ## *       . #',
-                '# *   *   * ## *  *      *## #  * *  * #',
-                '####### #########################2######',
-                '####### ###########2####################',
-                '# ^ .*  ^  T## *  O  O  * ##  *  *  *  #',
-                '#   ^#  *   ## #  .  .  # ##  #  #  #  #',
-                '# *  O      3#   #X  X#   ## *  *  *  *#',
-                '# # *.   *  ##  =f#  #f=  ## #  #  #  ##',
-                '# O #    *  ## * =    =  *             #',
-                '###################4####################',
-                '##############################4#########',
-                '###############   O   *          * O   #',
-                '###############   .*  =====     *# . * #',
-                '############### *  #*  * *      #O  *# #',
-                '############### #  *#  # * E     *  #  #',
-                '###############                        #',
+                '####......#######......#######.O..*.####',
+                '##..*..O.*..####.*.#O#.*####*.......O.##',
+                '##.O....O..*###..1. ^ .2.###..      .*##',
+                '#.*...P*..O..###*..#%#..###.2.  *.  ...#',
+                '#..O......1..####..#F#.####.O.  .F  .O.#',
+                '##*..*.O...*###############*..  ..  .3.#',
+                '##..O.....O.################..f     .*##',
+                '####.*..*.#######..*...#####.*.O.7.O..##',
+                '###############*.O....O.*#####.*..*.####',
+                '##############..*.%..%.*..##############',
+                '######O.######.6..%.E%..7.##############',
+                '#####.*..#####..O.%..%.O..##*..O..*...##',
+                '####.6..*.#####*..%%%%..*##.3.O.*....*.#',
+                '##*...*....*#####.*..*.####..*.....O.*.#',
+                '#.O.O....O.O.##############.O..====..*.#',
+                '#............#####....#####*...=T*=X...#',
+                '## k        ####.*..O.*.###..*.====.O..#',
+                '##.*..F..*..###..........##.O..*...*.4.#',
+                '####.O5.*.####.4iiii*ii.5.#.*....O....*#',
+                '#####*..*#######..*...*.####..*....*..##',
                 '########################################'
             ]
         }

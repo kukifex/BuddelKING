@@ -13,6 +13,9 @@
         BK.$('t-ton').querySelector('.ico').textContent = BK.stand.ton ? '🔊' : '🔇';
         var neu = Object.keys(BK.stand.neu).length > 0;
         document.querySelector('#t-figur .punkt').hidden = !neu;
+        var geuebt = (BK.stand.zahl.level || 0) >= 3 || BK.url.alles;       // workshop, daily and dice level appear once the child knows the game
+        ['t-tag', 't-wuerfel', 't-bau'].forEach(function (id) { BK.$(id).hidden = !geuebt; });
+        document.querySelector('#t-tag .punkt').hidden = BK.tagFertig();
         if (!titel.an) { titel.an = true; requestAnimationFrame(titelBild); }
     };
     function titelBild(jetzt) {
@@ -244,10 +247,12 @@
         var f = BK.el('div', 'level-start');
         f.appendChild(BK.el('h2', '', 'Level ' + (nr + 1)));
         f.appendChild(BK.el('p', '', lv.name));
+        if (!lv.dunkel) { var kb = BK.karteBild(lv.karte, w.thema, Math.min(420, window.innerWidth * 0.7), Math.min(190, window.innerHeight * 0.24), BK.stand.figur); kb.className = 'lvs-karte'; f.appendChild(kb); }
         var ziel = BK.el('div', 'lvs-ziel');
         var z1 = BK.el('div'); z1.appendChild(BK.ui.kristallBild(th, 44)); z1.querySelector('canvas').style.width = '44px';
         z1.appendChild(BK.el('span', '', '× ' + probe.brauche));
         ziel.appendChild(z1);
+        if (probe.freundeGesamt) { var fz = BK.el('div'), fk = document.createElement('canvas'); fk.width = fk.height = 88; fk.style.width = '44px'; BK.maler.freund(fk.getContext('2d'), 88, 0.5, false, 1); fz.appendChild(fk); fz.appendChild(BK.el('span', '', '× ' + probe.freundeGesamt)); ziel.appendChild(fz); }
         if (probe.schatzDa) { ziel.appendChild(BK.el('div', '', '🧰 Schatz')); }
         if (lv.dunkel) { ziel.appendChild(BK.el('div', '', '🌙 Dunkel')); }
         var st = BK.el('div', '', [0, 1, 2].map(function (q) { return l && l.sterne[q] ? '⭐' : '☆'; }).join(''));

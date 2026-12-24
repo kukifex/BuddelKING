@@ -5,19 +5,20 @@ BK.welt({
     id: 'strand', nr: 2, name: 'Sonnenstrand', thema: 'strand',
     level: [
         {
-            // 1: little stone piles in sand pockets: take a gem from under a pile and the top stone rolls down
-            name: 'Kullerstrand', brauche: 7,
+            // 1: little stone piles in sand pockets on a low wall: take a gem beside a pile and the top stone rolls down
+            name: 'Kullerstrand', brauche: 8,
             tipp: 'Steine kullern von anderen Steinen herunter. Nimm einen Kristall weg und schau zu!',
             karte: [
                 '##################',
                 '#P...............#',
-                '#.  O  ..  O  ...#',
-                '#. *O* .. *O* .*.#',
-                '#................#',
+                '#..  O  ..  O  ..#',
+                '#.. *O* .. *O* .*#',
+                '#..=====..=====..#',
                 '#..*....*....*...#',
                 '#...  O  ..  O  .#',
                 '#... *OT .. *O* .#',
-                '#..............E.#',
+                '#...=====*.=====.#',
+                '#......*.......E.#',
                 '##################'
             ]
         },
@@ -40,38 +41,38 @@ BK.welt({
             ]
         },
         {
-            // 3: the shield: rows of stones over gems; with the shield one falling stone does not hurt
+            // 3: the shield: rows of stones over gems, on low walls; with the shield one falling stone does not hurt
             name: 'Schutzschild', brauche: 7,
             tipp: 'Nimm den Schild! Fällt ein Stein auf dich, tut es dann einmal nicht weh.',
             karte: [
                 '####################',
-                '#P.S...............#',
+                '#P.S.....*.........#',
                 '#...OO..OO..OO...O.#',
-                '#...**..**..**...T.#',
+                '#...**..**..**..*T.#',
+                '#...==..==..==..==.#',
+                '#.........*........#',
+                '#.  *  ..*..*  *  .#',
                 '#..................#',
-                '#.                .#',
-                '#.  *     *    *  .#',
-                '#..................#',
-                '#.*.....O.......*..#',
-                '#..............E...#',
+                '#.*..O..*....O..*..#',
+                '#....*.......*.E...#',
                 '####################'
             ]
         },
         {
-            // 4: a sandcastle: two towers and a wall with stones on the battlements; the chest at the top of a tower,
+            // 4: a sandcastle: two towers with gems on top and a wall with stones on the battlements; the chest at the top of a tower,
             //    the exit in the castle yard
             name: 'Sandburg', brauche: 7,
             tipp: 'Eine Sandburg! Geh durch das Tor hinein. Oben im Turm liegt der Schatz.',
             karte: [
                 '######################',
                 '#P...................#',
-                '#...O.O...*...O.O....#',
+                '#...*.*...O...*.*....#',
                 '#...=.=.......=.=....#',
-                '#...=*=.O.O.O.=T=....#',
-                '#...=*=.=.=.=.=.=....#',
-                '#...=.=========.=....#',
+                '#.*.=.=.O.O.O.=T=....#',
+                '#...=.=.=.=.=.=.=.*..#',
+                '#...=*=========*=....#',
                 '#...=.=..*.*..=.=....#',
-                '#...=*.........*=....#',
+                '#...=*..O...O..*=....#',
                 '#...=.=...*.E.=.=....#',
                 '#...=====...=====....#',
                 '#......*..*..........#',
@@ -98,22 +99,22 @@ BK.welt({
             ]
         },
         {
-            // 6: a crab maze of rock corridors; push the stones into the holes to clear the way
-            name: 'Krebs-Labyrinth', brauche: 10,
-            tipp: 'Schieb die Steine in die Löcher. Dann ist der Weg frei!',
+            // 6: a crab maze of sandy corridors; push the stones into the holes to clear the way, a side loop leads around the first one
+            name: 'Krebs-Labyrinth', brauche: 14,
+            tipp: 'Buddel dich durch die Krebsgänge. Schieb die Steine in die Löcher, dann ist der Weg frei!',
             karte: [
                 '########################',
-                '#P  *    *    #   *    #',
-                '###### ############# ###',
-                '#T O        *        * #',
-                '## ########### #########',
-                '#  #   *         * ##  #',
-                '######### ########### ##',
-                '#*   O      *         *#',
-                '### ############ #######',
-                '#    #  *          *   #',
-                '##################### ##',
-                '#E    *      *      *  #',
+                '#P..*....*.....*....*..#',
+                '#####################.##',
+                '#T.*..*..  O....*...*..#',
+                '##.###### ##########.###',
+                '#*....*..#..*....*....*#',
+                '######.###########.#####',
+                '#.*....*..O  ...*....*.#',
+                '##.######### ########.##',
+                '#*...*.....*#*..*....*.#',
+                '##############.#########',
+                '#..*....*......*....*.E#',
                 '########################'
             ]
         },
@@ -139,22 +140,21 @@ BK.welt({
             ]
         },
         {
-            // 8: pyramids of stones with gems inside; dig under one and it tumbles apart
-            name: 'Steinpyramiden', brauche: 11,
-            tipp: 'Grab unter einer Pyramide, dann purzelt sie um. Lauf schnell zur Seite!',
+            // 8: two pyramids of stones with gems inside, buried in the sand; dig in from below and they tumble apart
+            name: 'Steinpyramiden', brauche: 13,
+            tipp: 'In den Pyramiden stecken Kristalle. Grab dich von unten hinein, dann purzeln die Steine!',
             karte: [
-                '######################',
-                '#P.S....*......*.....#',
-                '##########.###########',
-                '#                    #',
-                '#                    #',
-                '#              O     #',
-                '#     O       O*O    #',
-                '#    O*O     O*O*O   #',
-                '#*  OO*OO * OO*O*OO *#',
-                '###..*....##...*T*...#',
-                '#.....*...E...*......#',
-                '######################'
+                '########################',
+                '#P.S....*..............#',
+                '#.....O...............*#',
+                '#....O*O.........O.....#',
+                '#...O*.*O.......O*O....#',
+                '#..O*...*O.....O*.*O...#',
+                '#.O...*...O...O*.T.*O..#',
+                '#......................#',
+                '#..*.....*...*....*....#',
+                '#.....*......E......*..#',
+                '########################'
             ]
         },
         {

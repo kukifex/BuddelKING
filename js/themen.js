@@ -264,6 +264,30 @@
         }
     };
 
+    // little friend to rescue ("Buddelchen"): a baby mole with a tiny helmet. frei = false: inside a glowing bubble; true: running along
+    G.freund = function (c, s, t, frei, blick) {
+        var cx = s / 2, u = frei ? s * 1.75 : s * 1.32, hop = frei ? -Math.abs(Math.sin(t * 9)) * s * 0.05 : Math.sin(t * 2.4) * s * 0.03;
+        c.save(); c.translate(cx, s * (frei ? 0.96 : 0.82) + hop); c.scale(blick === -1 ? -u : u, u);
+        c.lineJoin = 'round'; c.lineCap = 'round';
+        var L = 0.045;
+        M.ellipse(c, -0.09, -0.03, 0.07, 0.035, 0); M.fs(c, '#ff9eb5', L * 0.8); M.ellipse(c, 0.09, -0.03, 0.07, 0.035, 0); M.fs(c, '#ff9eb5', L * 0.8);
+        M.ellipse(c, 0, -0.2, 0.2, 0.19, 0); M.fs(c, M.radial(c, -0.06, -0.28, 0.02, 0.26, [0, '#b98563', 1, '#8b5a3c']), L);
+        M.ellipse(c, 0.02, -0.14, 0.11, 0.09, 0); c.fillStyle = '#f0c9a0'; c.fill();
+        var arm = frei ? -0.24 : -0.3 - Math.abs(Math.sin(t * 5)) * 0.08;       // waves for help
+        c.beginPath(); c.moveTo(0.16, -0.2); c.lineTo(0.25, arm); c.moveTo(-0.16, -0.2); c.lineTo(-0.25, arm); c.strokeStyle = LINIE; c.lineWidth = 0.075; c.stroke(); c.strokeStyle = '#8b5a3c'; c.lineWidth = 0.035; c.stroke();
+        c.beginPath(); c.arc(0, -0.29, 0.17, Math.PI, 0); c.closePath(); M.fs(c, '#ffd43b', L); M.rr(c, -0.2, -0.31, 0.4, 0.045, 0.02); M.fs(c, '#f59f00', L * 0.8);
+        c.fillStyle = '#fff'; M.kreis(c, 0.02, -0.225, 0.042); c.fill(); M.kreis(c, 0.12, -0.225, 0.042); c.fill();
+        c.fillStyle = LINIE; var bz = (t % 3) < 0.12 ? 0.006 : 0.026; M.ellipse(c, 0.03, -0.222, 0.024, bz, 0); c.fill(); M.ellipse(c, 0.128, -0.222, 0.024, bz, 0); c.fill();
+        M.ellipse(c, 0.085, -0.165, 0.035, 0.026, 0); M.fs(c, '#ff8fa3', L * 0.6);
+        c.restore();
+        if (!frei) {
+            M.kreis(c, cx, s * 0.5, s * 0.44);
+            c.fillStyle = M.radial(c, cx - s * 0.14, s * 0.34, s * 0.03, s * 0.48, [0, 'rgba(255,255,255,0.35)', 0.6, 'rgba(255,220,130,0.12)', 1, 'rgba(255,214,90,0.5)']); c.fill();
+            c.lineWidth = s * 0.03; c.strokeStyle = 'rgba(255,240,180,' + (0.7 + 0.25 * Math.sin(t * 3)) + ')'; c.stroke();
+            c.fillStyle = 'rgba(255,255,255,0.85)'; M.ellipse(c, cx - s * 0.2, s * 0.27, s * 0.08, s * 0.04, -0.7); c.fill();
+        }
+    };
+
     G.schatz = function (c, s, f, t) {
         var b = Math.sin(t * 2.5) * s * 0.03, cx = s / 2;
         c.fillStyle = 'rgba(0,0,0,0.25)'; M.ellipse(c, cx, s * 0.92, s * 0.32, s * 0.06, 0); c.fill();

@@ -1,7 +1,7 @@
 /* BuddelKING - kern.js: namespace, small helpers, colours, save game.
    Classic script, ES5 (var/function) so that old iPads run it. */
 var BK = {
-    VERSION: '1.0.2',
+    VERSION: '2.0.0',
     welten: [],          // filled by js/welten/*.js through BK.welt()
     themen: {},          // filled by js/themen/*.js through BK.thema()
     teile: {},           // character parts by slot, filled by js/figur/*.js through BK.teil()
@@ -24,7 +24,7 @@ var BK = {
     BK.raus = function (t) { t = BK.klemme(t, 0, 1); return 1 - (1 - t) * (1 - t); };
     BK.huepf = function (t) {          // elastic-ish overshoot 0..1
         t = BK.klemme(t, 0, 1);
-        return 1 + Math.pow(2, -10 * t) * Math.sin((t - 0.075) * (2 * Math.PI) / 0.3) * -1 + 0 * t;
+        return t <= 0 ? 0 : 1 + Math.pow(2, -10 * t) * Math.sin((t - 0.075) * (2 * Math.PI) / 0.3);
     };
     BK.zufall = Math.random;
     BK.zz = function (a, b) { return a + Math.random() * (b - a); };
@@ -46,6 +46,8 @@ var BK = {
             return ((al * bl) + (((ah * bl + al * bh) << 16) >>> 0) | 0);
         };
     }
+
+    BK.muster = function (x, y, n) { return ((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663)) >>> 5) % n; };      // which variant of a tile: no visible repeat
 
     // ---- colours: '#rrggbb' helpers
     function hex2rgb(h) {
@@ -110,10 +112,14 @@ var BK = {
             figur: { koerper: 'maulwurf', farbe: 'braun', augen: 'gross', hut: 'helm', outfit: 'latzhose', werkzeug: 'schaufel', spur: 'keine', begleiter: 'keiner', jubel: 'huepfer' },
             ausruestung: 'nichts',
             pokale: {},         // id: true
-            zahl: { kristalle: 0, schaetze: 0, gegner: 0, erde: 0, steine: 0, autsch: 0, level: 0, geschenke: 0, kraefte: {}, gekauft: 0, sterne3: 0 },
+            zahl: { kristalle: 0, schaetze: 0, gegner: 0, erde: 0, steine: 0, autsch: 0, level: 0, geschenke: 0, kraefte: {}, gekauft: 0, sterne3: 0, freunde: 0, gebaut: 0 },
             ton: true,
             musik: true,
-            erstesMal: true
+            erstesMal: true,
+            geschenke: [],      // gifts won but not opened yet: ['hut:helm', ...]
+            kreuz: true,        // on-screen cross visible (hides itself for children who use the finger)
+            eigene: [],         // levels built in the workshop
+            tag: { datum: '', fertig: false, serie: 0 }
         };
     }
     BK.stand = leer();
