@@ -122,6 +122,12 @@
             if (alt === null) { localStorage.removeItem('buddelking-1'); } else { localStorage.setItem('buddelking-1', alt); }
             BK.url.frisch = fr; BK.stand = merk;
         });
+        // report for the next development session (js/nutzung.js): version, usage and progress, no field "name"
+        var lsAlt = localStorage.getItem('buddelking-1'); localStorage.setItem('buddelking-1', JSON.stringify({ muenzen: 5, name: 'geheim', level: { 'garten-1': { fertig: true } } }));
+        var ber = await NUTZUNG.bericht(); if (lsAlt === null) { localStorage.removeItem('buddelking-1'); } else { localStorage.setItem('buddelking-1', lsAlt); }
+        pruef(ber.app === 'BuddelKING' && ber.version === BK.VERSION && ber.stand['buddelking-1'].level['garten-1'].fertig && ber.uebersicht['30'].dinge.length > 0, 'Bericht enthält Fassung, Nutzung und Fortschritt');
+        pruef(JSON.stringify(ber).indexOf('geheim') < 0, 'Bericht ohne Namen');
+        NUTZUNG.ansicht(true); pruef(!!document.querySelector('[data-bericht]') && !!document.querySelector('[data-kurz]'), 'Eltern-Ansicht mit Bericht-Knöpfen'); document.querySelector('.nz-x').click();
         // a gift that is not opened is kept
         versuch('Geschenk bleibt', function () {
             var lv2 = BK.levelGeschafft(BK.welten[0], 1, { kristalle: 5, gesamt: 7, brauche: 5, schatz: false, schatzDa: true, autsch: 0 });
