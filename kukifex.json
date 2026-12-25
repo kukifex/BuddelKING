@@ -3,7 +3,7 @@
     "text": "Kristalle ausgraben",
     "bild": "img/app-512.png",
     "farbe": "#7a3fd6",
-    "status": "alpha",
+    "status": "preview",
     "ab": 6,
     "reihenfolge": 2,
     "version": "js/kern.js"
